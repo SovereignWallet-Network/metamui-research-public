@@ -1,0 +1,184 @@
+{
+  "report": {
+    "schemaVersion": "cleansheet-report.v1",
+    "rubricVersion": "1.0.0",
+    "toolVersion": "2.8.0",
+    "generatedAt": "2026-12-02T13:26:03.927Z",
+    "target": {
+      "sourceKind": "github-public",
+      "owner": "SovereignWallet-Network",
+      "repo": "metamui-research-public",
+      "commitSha": "6ab83d42b80d656104f08b950d3c06f1c28947d9",
+      "isBehindDefaultBranchHead": false,
+      "subdir": "voting/lean",
+      "permalink": "https://anrgusc.github.io/cLEANsheet/?repo=SovereignWallet-Network%2Fmetamui-research-public&ref=6ab83d42b80d656104f08b950d3c06f1c28947d9&subdir=voting%2Flean"
+    },
+    "summary": {
+      "tier": "Gold",
+      "verificationScope": "static",
+      "badgeLabel": "cLEANsheet Static Gold",
+      "incompleteScan": false,
+      "failedFetchCount": 0,
+      "goldEvidence": [
+        "CI: lake build",
+        "CI: kernel/axiom checker",
+        "Script: #print axioms / collectAxioms"
+      ],
+      "leanToolchain": "leanprover/lean4:v4.22.0",
+      "authoringParadigm": "P1",
+      "operationalCoreModel": true,
+      "ownedLeanFiles": 3,
+      "ownedLoc": 552,
+      "excludedLoc": 0,
+      "theoremCount": 37,
+      "defCount": 49
+    },
+    "categories": [
+      {
+        "id": 1,
+        "key": "soundness_tcb",
+        "title": "Soundness & TCB Hygiene",
+        "status": "Pass",
+        "surveyModes": [
+          "Layer B — Mode #6"
+        ],
+        "metrics": {
+          "sorryCount": 0,
+          "p4ChallengeStubCount": 0,
+          "sorryAxCount": 0,
+          "admitCount": 0,
+          "customAxiomCount": 0,
+          "nativeDecideCount": 0,
+          "printAxiomsCount": 19,
+          "hasAuditEvidence": true
+        },
+        "findings": []
+      },
+      {
+        "id": 2,
+        "key": "metaprogramming_spec",
+        "title": "Metaprogramming & Spec Integrity",
+        "status": "Pass",
+        "surveyModes": [
+          "Layer B — Modes #5 & #7"
+        ],
+        "metrics": {
+          "unsafeCount": 0,
+          "evalCount": 0,
+          "highRiskMetaprogCount": 0,
+          "benignNotationCount": 0,
+          "hasPinnedSpecPair": false,
+          "hasComparatorConfig": false
+        },
+        "findings": []
+      },
+      {
+        "id": 3,
+        "key": "build_packaging",
+        "title": "Build Reproducibility & Packaging",
+        "status": "Pass",
+        "surveyModes": [
+          "Layer C — Mode #12"
+        ],
+        "metrics": {
+          "hasLeanToolchain": true,
+          "leanToolchain": "leanprover/lean4:v4.22.0",
+          "hasLakefile": true,
+          "hasDefaultTarget": true,
+          "hasLakeManifest": true,
+          "lakeManifestWaivedZeroDep": false,
+          "thirdPartyDepCount": 0,
+          "escapingRelativeDepCount": 0,
+          "hasCiBuild": true,
+          "ciSignalCount": 3
+        },
+        "findings": []
+      },
+      {
+        "id": 4,
+        "key": "semantic_grounding",
+        "title": "Semantic Grounding & Authoring Paradigm",
+        "status": "Warn",
+        "surveyModes": [
+          "Layer A Proxies — Modes #1, #3, #4"
+        ],
+        "metrics": {
+          "mathlibImportFiles": 0,
+          "operationalCoreModel": true,
+          "theoremCount": 37,
+          "defCount": 49,
+          "nonVacuityWitnessCount": 2,
+          "totalizationHazardCount": 1,
+          "authoringParadigm": "P1"
+        },
+        "findings": [
+          {
+            "ruleId": "operational_core_model",
+            "severity": "info",
+            "message": "Zero-Mathlib Lean 4 Core model detected (common for software, protocol, and hardware verification): custom definitions are expected here and are not flagged as avoiding standard Mathlib definitions (Paper: §2.1)."
+          },
+          {
+            "ruleId": "post_hoc_paradigm_p1",
+            "severity": "warn",
+            "message": "Repository appears formalized independently of a machine-linked spec or blueprint (Paper: Paradigm P1). To help reviewers check that Lean statements match the paper, consider a Lean blueprint linking LaTeX to declarations (P3) or separating fixed theorem statements in a Spec/Challenge file from proofs (P4)."
+          },
+          {
+            "ruleId": "totalization_hazards_review",
+            "severity": "info",
+            "message": "Detected 1 Lean default-value / totalization operation(s) in statement headers & definitions (review triage — informational): truncated `ℕ` subtraction (1; a - b = 0 when b > a). Verify hypotheses guard denominators, domains, finiteness, and integrability.",
+            "path": "voting/lean/MetaMUIVoting.lean",
+            "line": 143,
+            "snippet": "s.stored c' - contrib (p.w d) (s.ballot d) c' + contrib (p.w d) (some c) c' }",
+            "githubUrl": "https://github.com/SovereignWallet-Network/metamui-research-public/blob/6ab83d42b80d656104f08b950d3c06f1c28947d9/voting/lean/MetaMUIVoting.lean#L143"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "key": "scale_modularity",
+        "title": "Scale, Modularity & Proof Bloat",
+        "status": "Pass",
+        "surveyModes": [
+          "Layer C — Mode #10"
+        ],
+        "metrics": {
+          "ownedLeanFiles": 3,
+          "ownedLoc": 552,
+          "ownedCodeLoc": 457,
+          "excludedLoc": 0,
+          "largestFileLoc": 402,
+          "avgLocPerTheorem": 14.9,
+          "hasCompactSpecModule": false
+        },
+        "findings": []
+      },
+      {
+        "id": 6,
+        "key": "provenance_alignment",
+        "title": "Provenance, Scope & Manuscript Alignment",
+        "status": "Pass",
+        "surveyModes": [
+          "Layer A/C — Modes #2 & #12"
+        ],
+        "metrics": {
+          "hasReadme": true,
+          "companionDocCount": 0,
+          "hasCorrespondenceTable": true,
+          "hasScopeNote": true,
+          "hasLicense": true,
+          "hasAiDisclosure": true,
+          "latexTheoremEnvs": null
+        },
+        "findings": []
+      }
+    ],
+    "remediation": []
+  },
+  "preGate": {
+    "eligible": true,
+    "reasons": [],
+    "exceedsCompactCeiling": false,
+    "ownedLoc": 552,
+    "compactCeilingLoc": 15000
+  }
+}
