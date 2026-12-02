@@ -41,7 +41,7 @@ jobs:
             exit 1
           fi
 
-      - name: Axiom check (#print axioms for every result the paper cites)
+      - name: Axiom check (#print axioms for every cited result and every concrete instance)
         run: |
           lake env lean scripts/CheckAxioms.lean > axioms.out
           cat axioms.out
