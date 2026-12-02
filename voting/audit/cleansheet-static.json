@@ -3,15 +3,15 @@
     "schemaVersion": "cleansheet-report.v1",
     "rubricVersion": "1.0.0",
     "toolVersion": "2.8.0",
-    "generatedAt": "2026-12-02T13:26:03.927Z",
+    "generatedAt": "2026-12-02T13:53:03.329Z",
     "target": {
       "sourceKind": "github-public",
       "owner": "SovereignWallet-Network",
       "repo": "metamui-research-public",
-      "commitSha": "6ab83d42b80d656104f08b950d3c06f1c28947d9",
+      "commitSha": "f1be7a2648ffaab3df65cae57ee24fdb6b9ef52f",
       "isBehindDefaultBranchHead": false,
       "subdir": "voting/lean",
-      "permalink": "https://anrgusc.github.io/cLEANsheet/?repo=SovereignWallet-Network%2Fmetamui-research-public&ref=6ab83d42b80d656104f08b950d3c06f1c28947d9&subdir=voting%2Flean"
+      "permalink": "https://anrgusc.github.io/cLEANsheet/?repo=SovereignWallet-Network%2Fmetamui-research-public&ref=f1be7a2648ffaab3df65cae57ee24fdb6b9ef52f&subdir=voting%2Flean"
     },
     "summary": {
       "tier": "Gold",
@@ -27,11 +27,11 @@
       "leanToolchain": "leanprover/lean4:v4.22.0",
       "authoringParadigm": "P1",
       "operationalCoreModel": true,
-      "ownedLeanFiles": 3,
-      "ownedLoc": 552,
+      "ownedLeanFiles": 11,
+      "ownedLoc": 797,
       "excludedLoc": 0,
-      "theoremCount": 37,
-      "defCount": 49
+      "theoremCount": 53,
+      "defCount": 64
     },
     "categories": [
       {
@@ -49,7 +49,7 @@
           "admitCount": 0,
           "customAxiomCount": 0,
           "nativeDecideCount": 0,
-          "printAxiomsCount": 19,
+          "printAxiomsCount": 28,
           "hasAuditEvidence": true
         },
         "findings": []
@@ -105,8 +105,8 @@
         "metrics": {
           "mathlibImportFiles": 0,
           "operationalCoreModel": true,
-          "theoremCount": 37,
-          "defCount": 49,
+          "theoremCount": 53,
+          "defCount": 64,
           "nonVacuityWitnessCount": 2,
           "totalizationHazardCount": 1,
           "authoringParadigm": "P1"
@@ -126,10 +126,10 @@
             "ruleId": "totalization_hazards_review",
             "severity": "info",
             "message": "Detected 1 Lean default-value / totalization operation(s) in statement headers & definitions (review triage — informational): truncated `ℕ` subtraction (1; a - b = 0 when b > a). Verify hypotheses guard denominators, domains, finiteness, and integrability.",
-            "path": "voting/lean/MetaMUIVoting.lean",
-            "line": 143,
+            "path": "voting/lean/Statements/Model.lean",
+            "line": 85,
             "snippet": "s.stored c' - contrib (p.w d) (s.ballot d) c' + contrib (p.w d) (some c) c' }",
-            "githubUrl": "https://github.com/SovereignWallet-Network/metamui-research-public/blob/6ab83d42b80d656104f08b950d3c06f1c28947d9/voting/lean/MetaMUIVoting.lean#L143"
+            "githubUrl": "https://github.com/SovereignWallet-Network/metamui-research-public/blob/f1be7a2648ffaab3df65cae57ee24fdb6b9ef52f/voting/lean/Statements/Model.lean#L85"
           }
         ]
       },
@@ -142,13 +142,13 @@
           "Layer C — Mode #10"
         ],
         "metrics": {
-          "ownedLeanFiles": 3,
-          "ownedLoc": 552,
-          "ownedCodeLoc": 457,
+          "ownedLeanFiles": 11,
+          "ownedLoc": 797,
+          "ownedCodeLoc": 618,
           "excludedLoc": 0,
-          "largestFileLoc": 402,
-          "avgLocPerTheorem": 14.9,
-          "hasCompactSpecModule": false
+          "largestFileLoc": 160,
+          "avgLocPerTheorem": 15,
+          "hasCompactSpecModule": true
         },
         "findings": []
       },
@@ -178,7 +178,7 @@
     "eligible": true,
     "reasons": [],
     "exceedsCompactCeiling": false,
-    "ownedLoc": 552,
+    "ownedLoc": 797,
     "compactCeilingLoc": 15000
   }
 }

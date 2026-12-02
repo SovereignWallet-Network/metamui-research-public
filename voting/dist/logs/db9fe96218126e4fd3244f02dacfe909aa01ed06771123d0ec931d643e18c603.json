@@ -1,0 +1,408 @@
+{
+  "declaration": "MetaMUI.Voting.Certificate.corollary2",
+  "contract": "Contracts/Paper.lean",
+  "expected": "MetaMUI.Voting.Claims.Corollary2",
+  "toolchain": "leanprover/lean4:v4.22.0",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard Lean axioms (Quot.sound, propext)",
+  "external_packages": [],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.Certificate"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/Paper.lean": "19df87ad69c4fe997a6f4868381fba4cdae22985354e68da55c70eaa7eb845b2",
+    "Examples/Hypotheses.lean": "b3bea2ba3001ca01076093cbe486d1b537788ab305fb1c2e3699bb51a82ca2b9",
+    "Examples/Witness.lean": "5f528de6a1bcd40a84fd33e7bd0269323cb5ba3b0e8ca3c504531f3a6e614024",
+    "Proofs/Certificate.lean": "37dfa6dc9f78d1883fb2b4fb20b83ee1aa0112b4f9233602840fb81a4fbadd52",
+    "Proofs/Lemmas.lean": "8f46dfac0fde0e848d163657004aa76ee9651093085c9957e683838c6b317fd9",
+    "Proofs/Voting.lean": "6c42f105d476e912975fec05509bf8be58a3ffdbbd41ca184c688d7f7a575d5e",
+    "Statements/Certificate.lean": "62d28f069d63151513ab0f0917ea47ea49310a031701dcc51c15277f17897fa7",
+    "Statements/Claims.lean": "fb48efda6f93808adcb6d20aef379869f35d26dffc386afa75b205d4a097e39c",
+    "Statements/Model.lean": "1f5b76f02e051fd40f3d2752b82a6a0fa1768be7bc06f98975c036725f804a5d",
+    "lake-manifest.json": "e3b8db64f8def02bf3f48e1e582f94287b57b2f7d557c70ace72687397c67e6b",
+    "lakefile.toml": "9a19ccbea8d2cfeeb2d9e6ce2e0873556eb2816676c79b2effb5e98402b239b2",
+    "lean-toolchain": "8f6680f8389e8adee06cb2bd44372c6d60dce0e8301630b61a99a5642d1bd71b"
+  },
+  "checked_lean_loc": 167,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'MetaMUI.Voting.Certificate.corollary2' depends on axioms: [propext, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "MetaMUI.Voting.Certificate.cor2_unique",
+    "MetaMUI.Voting.Certificate.cor2_unique._simp_1_2"
+  ],
+  "used_local_statements": [],
+  "reachable_local_defs": 26,
+  "reachable_local_theorems": 2,
+  "statement": {
+    "expected": "MetaMUI.Voting.Claims.Corollary2",
+    "sha256": "0ac24613173790ba10eaefc5912f6401db64c846a9f36c9baf077f32f3e20ece",
+    "constants": [
+      {
+        "name": "MetaMUI.Voting.Certificate.AgendaRow",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          23,
+          27
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42",
+        "noncomputable": false,
+        "pp_no_notation": "Type"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.AgendaRow.closed",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          24,
+          24
+        ],
+        "sha256": "5375b03edad2c5563fca6acba236daea24b7a72922e61a4b6fbe2595a144eed3",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.AgendaRow \u2192 Bool := fun self => self.1"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.AgendaRow.mk",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "d9796f7fe9483005275d8c39bcdbc86e12328a18a90b79f7bb348275b3734945",
+        "noncomputable": false,
+        "pp_no_notation": "Bool \u2192 Nat \u2192 Nat \u2192 MetaMUI.Voting.Certificate.AgendaRow"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Cert",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          38,
+          48
+        ],
+        "sha256": "6e3342375033357595f6f42c137079e31cf1f69557ff6ab0fc983d84d6fabf70",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Cert.agenda",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          45,
+          45
+        ],
+        "sha256": "eb7ef899d0f18702a3da0c37e71f94742af433a2ea68eab559d71c3d456b2bf2",
+        "noncomputable": false,
+        "pp_no_notation": "{Proof : Type} \u2192 MetaMUI.Voting.Certificate.Cert Proof \u2192 MetaMUI.Voting.Certificate.AgendaRow := fun Proof self => self.5"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Cert.chain",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          41,
+          41
+        ],
+        "sha256": "1fdb37c66ef08c186fc1172b3eca2e1cda9be57f27328a8a42ff1f1c38a7f8e3",
+        "noncomputable": false,
+        "pp_no_notation": "{Proof : Type} \u2192 MetaMUI.Voting.Certificate.Cert Proof \u2192 Nat := fun Proof self => self.1"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Cert.genesis",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          42,
+          42
+        ],
+        "sha256": "b60f59053cae682b450be3f3ccb659d825aacb43d0ffef8878f8c05946217e3d",
+        "noncomputable": false,
+        "pp_no_notation": "{Proof : Type} \u2192 MetaMUI.Voting.Certificate.Cert Proof \u2192 Nat := fun Proof self => self.2"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Cert.header",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          43,
+          43
+        ],
+        "sha256": "28adde0ae03c2a15d17afd107030f13a7383b9370a6ecfce5076d248538bd3e8",
+        "noncomputable": false,
+        "pp_no_notation": "{Proof : Type} \u2192 MetaMUI.Voting.Certificate.Cert Proof \u2192 MetaMUI.Voting.Certificate.Header := fun Proof self => self.3"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Cert.key",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          44,
+          44
+        ],
+        "sha256": "9933542464cc1837b884607e40d623c9085108c768213c7a26dd244c6b17dbeb",
+        "noncomputable": false,
+        "pp_no_notation": "{Proof : Type} \u2192 MetaMUI.Voting.Certificate.Cert Proof \u2192 Nat := fun Proof self => self.4"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Cert.mk",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          40,
+          40
+        ],
+        "sha256": "996ab04e30c89ff46218547db2d9482b07acf4f7c1394035dd9d25a1b5e4a329",
+        "noncomputable": false,
+        "pp_no_notation": "{Proof : Type} \u2192\n  Nat \u2192\n    Nat \u2192\n      MetaMUI.Voting.Certificate.Header \u2192\n        Nat \u2192\n          MetaMUI.Voting.Certificate.AgendaRow \u2192\n            MetaMUI.Voting.Certificate.TallyRow \u2192 Proof \u2192 Proof \u2192 MetaMUI.Voting.Certificate.Cert Proof"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Cert.proofA",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          47,
+          47
+        ],
+        "sha256": "1555894f82ce7d763685fa9852bc6f874c64ff12b73a2b77c4ac7ddc2644f969",
+        "noncomputable": false,
+        "pp_no_notation": "{Proof : Type} \u2192 MetaMUI.Voting.Certificate.Cert Proof \u2192 Proof := fun Proof self => self.7"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Cert.proofT",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          48,
+          48
+        ],
+        "sha256": "394a266ebf6cdf2312e75b207764aeb4d977a6aad33b3a4f20f61997ab433a29",
+        "noncomputable": false,
+        "pp_no_notation": "{Proof : Type} \u2192 MetaMUI.Voting.Certificate.Cert Proof \u2192 Proof := fun Proof self => self.8"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Cert.tally",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          46,
+          46
+        ],
+        "sha256": "6fb5b2edf2c00ea045120ca8fb1ea1bd1f81961409e93663ed88dd3fbbe3cbe1",
+        "noncomputable": false,
+        "pp_no_notation": "{Proof : Type} \u2192 MetaMUI.Voting.Certificate.Cert Proof \u2192 MetaMUI.Voting.Certificate.TallyRow := fun Proof self => self.6"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Config",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          18,
+          21
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42",
+        "noncomputable": false,
+        "pp_no_notation": "Type"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Config.chain",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "beb6ab23f3af1938698a338d48525151335205fa2fa04dcd45773c5875027402",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.Config \u2192 Nat := fun self => self.1"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Config.genesis",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          21,
+          21
+        ],
+        "sha256": "587670b3929fd5a049d8a51a32e7ece49369cebac8417236b577c61d58935402",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.Config \u2192 Nat := fun self => self.2"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Config.mk",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          19,
+          19
+        ],
+        "sha256": "a594888de677254e31f1521db0852bf64c6a849be8192a2ca1f0497ae635e60c",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Nat \u2192 MetaMUI.Voting.Certificate.Config"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Header",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          12,
+          16
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42",
+        "noncomputable": false,
+        "pp_no_notation": "Type"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Header.chain",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "54f7a627aac4cd8ea884026f93ba55b8a5231ee430ebbee53a8d6a96f4b0859a",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.Header \u2192 Nat := fun self => self.1"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Header.mk",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "494beb6fa6cdd80e196405646925144b6ee6297313e8e037c8dd8d8fa903ec6f",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Nat \u2192 MetaMUI.Voting.Certificate.Header"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.Header.root",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          15,
+          15
+        ],
+        "sha256": "875e7cf1a7ab8a52d98c6c9761b88e657af3cd5f4cacb0fba148cd0568a93a28",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.Header \u2192 Nat := fun self => self.2"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.TallyRow",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          29,
+          36
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42",
+        "noncomputable": false,
+        "pp_no_notation": "Type"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.TallyRow.abstain",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          33,
+          33
+        ],
+        "sha256": "44417250d04321bd53fcbde42f89e06fd383d67fb1e9179c00cd9b5235607138",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.TallyRow \u2192 Nat := fun self => self.4"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.TallyRow.cast",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          34,
+          34
+        ],
+        "sha256": "0c3c79827bb75de2b212b5cd556abe825b69fb389fc6344a9612df87206db210",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.TallyRow \u2192 Nat := fun self => self.5"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.TallyRow.commitment",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          35,
+          35
+        ],
+        "sha256": "ffb500015654a974ca192306d47f225be3ab9fef2048b54c88d770e1559d4b0b",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.TallyRow \u2192 Nat := fun self => self.6"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.TallyRow.mk",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          29,
+          29
+        ],
+        "sha256": "167b4be361cae87eb645f5ab8d0b44b6590323531b7b2c4d7c0db36ac9c42070",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Nat \u2192 MetaMUI.Voting.Certificate.TallyRow"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.TallyRow.no",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          32,
+          32
+        ],
+        "sha256": "5cb920c92a2dc0e844e29b17df9910c6b1a4875caea00d6373be6ab2b8b4ce38",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.TallyRow \u2192 Nat := fun self => self.3"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.TallyRow.omega",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          30,
+          30
+        ],
+        "sha256": "34ce482d39b453971b060b0d3b511bfd2fba0ed581a431a3157c3f22f3a4e66d",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.TallyRow \u2192 Nat := fun self => self.1"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.TallyRow.yes",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          31,
+          31
+        ],
+        "sha256": "4514f46629e4127ebc33d6f38261eedd47411b2898f9c79f141e72a416a89aa9",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Certificate.TallyRow \u2192 Nat := fun self => self.2"
+      },
+      {
+        "name": "MetaMUI.Voting.Certificate.verify",
+        "file": "Statements/Certificate.lean",
+        "lines": [
+          50,
+          63
+        ],
+        "sha256": "c32d74e2d676fa2c25b49d4b52c863ab784b3f09f8804258d6f3689f69345454",
+        "noncomputable": false,
+        "pp_no_notation": "{Proof : Type} \u2192\n  (MetaMUI.Voting.Certificate.Config \u2192 MetaMUI.Voting.Certificate.Header \u2192 Bool) \u2192\n    (Nat \u2192 Nat \u2192 MetaMUI.Voting.Certificate.AgendaRow \u2192 Proof \u2192 Bool) \u2192\n      (Nat \u2192 Nat \u2192 MetaMUI.Voting.Certificate.TallyRow \u2192 Proof \u2192 Bool) \u2192\n        (Nat \u2192 Nat \u2192 Nat \u2192 Nat) \u2192 MetaMUI.Voting.Certificate.Config \u2192 MetaMUI.Voting.Certificate.Cert Proof \u2192 Bool := fun {Proof} quorumSigned provesA provesT commit cfg c =>\n  (((((((((BEq.beq c.chain cfg.chain).and (BEq.beq c.genesis cfg.genesis)).and (BEq.beq c.header.chain cfg.chain)).and\n                            (quorumSigned cfg c.header)).and\n                        (provesA c.header.root c.key c.agenda c.proofA)).and\n                    (provesT c.header.root c.key c.tally c.proofT)).and\n                c.agenda.closed).and\n            (BEq.beq c.tally.commitment (commit cfg.chain cfg.genesis c.key))).and\n        (BEq.beq (HAdd.hAdd (HAdd.hAdd c.tally.yes c.tally.no) c.tally.abstain) c.tally.cast)).and\n    (decide (LE.le c.tally.cast c.tally.omega))"
+      },
+      {
+        "name": "MetaMUI.Voting.Claims.Corollary2",
+        "file": "Statements/Claims.lean",
+        "lines": [
+          101,
+          115
+        ],
+        "sha256": "6682537d183311b0046068bcb297bf625fdf44dfda4d3cf474a2dee88aeabcc8",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (Proof : Type) (quorumSigned : MetaMUI.Voting.Certificate.Config \u2192 MetaMUI.Voting.Certificate.Header \u2192 Bool)\n  (agendaAt : Nat \u2192 Nat \u2192 Option MetaMUI.Voting.Certificate.AgendaRow)\n  (tallyAt : Nat \u2192 Nat \u2192 Option MetaMUI.Voting.Certificate.TallyRow)\n  (provesA : Nat \u2192 Nat \u2192 MetaMUI.Voting.Certificate.AgendaRow \u2192 Proof \u2192 Bool)\n  (provesT : Nat \u2192 Nat \u2192 MetaMUI.Voting.Certificate.TallyRow \u2192 Proof \u2192 Bool) (commit : Nat \u2192 Nat \u2192 Nat \u2192 Nat),\n  (\u2200 (r k : Nat) (v : MetaMUI.Voting.Certificate.AgendaRow) (\u03c0 : Proof),\n      Eq (provesA r k v \u03c0) true \u2192 Eq (agendaAt r k) (some v)) \u2192\n    (\u2200 (r k : Nat) (v : MetaMUI.Voting.Certificate.TallyRow) (\u03c0 : Proof),\n        Eq (provesT r k v \u03c0) true \u2192 Eq (tallyAt r k) (some v)) \u2192\n      \u2200 (cfg : MetaMUI.Voting.Certificate.Config) (c\u2081 c\u2082 : MetaMUI.Voting.Certificate.Cert Proof),\n        Eq (MetaMUI.Voting.Certificate.verify quorumSigned provesA provesT commit cfg c\u2081) true \u2192\n          Eq (MetaMUI.Voting.Certificate.verify quorumSigned provesA provesT commit cfg c\u2082) true \u2192\n            Eq c\u2081.header c\u2082.header \u2192 Eq c\u2081.key c\u2082.key \u2192 And (Eq c\u2081.agenda c\u2082.agenda) (Eq c\u2081.tally c\u2082.tally)"
+      }
+    ]
+  },
+  "defaults": [],
+  "hypotheses": {
+    "declaration": "MetaMUI.Voting.Witness.hyp_corollary2",
+    "proposition": "\u2203 Proof quorumSigned agendaAt tallyAt provesA provesT commit cfg c\u2081 c\u2082,\n  (\u2200 (r k : Nat) (v : MetaMUI.Voting.Certificate.AgendaRow) (\u03c0 : Proof),\n      provesA r k v \u03c0 = true \u2192 agendaAt r k = some v) \u2227\n    (\u2200 (r k : Nat) (v : MetaMUI.Voting.Certificate.TallyRow) (\u03c0 : Proof),\n        provesT r k v \u03c0 = true \u2192 tallyAt r k = some v) \u2227\n      MetaMUI.Voting.Certificate.verify quorumSigned provesA provesT commit cfg c\u2081 = true \u2227\n        MetaMUI.Voting.Certificate.verify quorumSigned provesA provesT commit cfg c\u2082 = true \u2227\n          c\u2081.header = c\u2082.header \u2227 c\u2081.key = c\u2082.key",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "file": "Examples/Hypotheses.lean",
+    "lines": [
+      68,
+      83
+    ]
+  }
+}

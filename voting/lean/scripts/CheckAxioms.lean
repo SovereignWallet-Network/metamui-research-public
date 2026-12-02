@@ -37,3 +37,12 @@ open MetaMUI.Voting
 #print axioms Witness.witness_defeated_close
 #print axioms Witness.witness_close_waits_for_funds
 #print axioms Witness.Certificate.witness_certificate_accepted
+
+-- For each result, its hypotheses hold together on those instances.
+#print axioms Witness.hyp_theorem1
+#print axioms Witness.hyp_corollary1
+#print axioms Witness.hyp_theorem2
+#print axioms Witness.hyp_proposition1
+#print axioms Witness.hyp_theorem3
+#print axioms Witness.hyp_theorem4
+#print axioms Witness.hyp_corollary2

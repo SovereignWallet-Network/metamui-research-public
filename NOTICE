@@ -5,3 +5,21 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 The Lean developments in this repository use the Lean 4 core library only
 and include no third-party source code.
+
+The directory voting/dist is the output of Proof Atlas
+(https://github.com/ANRGUSC/proof-atlas, Autonomous Networks Research Group,
+University of Southern California). It contains files that are not the work
+of the copyright holder above and are not covered by the license of this
+repository:
+
+  * the Proof Atlas renderer (the pages, scripts and style sheets of the
+    atlas), which the Proof Atlas repository publishes without a license
+    file as of December 2026;
+  * KaTeX, Copyright (c) 2013-2020 Khan Academy and other contributors
+    (MIT), with its license in voting/dist/katex/LICENSE;
+  * dagre, graphlib and lodash (MIT), with their licenses in
+    voting/dist/dagre.
+
+The content shown in the atlas (statements, summaries, proof sketches and
+audit receipts) comes from voting/atlas and voting/lean and is covered by
+the license of this repository.

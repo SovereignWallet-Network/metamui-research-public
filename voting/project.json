@@ -1,0 +1,296 @@
+{
+ "schema_version": 1,
+ "title": "Identity-Bound Shareholder Voting with Portable Tally Certificates and a Model of Bound Execution",
+ "authors": [
+  "Seokgu Yun",
+  "Bhaskar Krishnamachari"
+ ],
+ "citation_details": "December 2026",
+ "edition": "Manuscript, version 2.4 (unpublished); statements only",
+ "revision": "486ee3304a95",
+ "tex": [
+  {
+   "path": "atlas/claims.tex",
+   "sha256": "eec6bddef384e1788715236d34fb9e8fb6dfa4082090581d0ed4fdf4ced23956"
+  }
+ ],
+ "pdf": {
+  "path": "atlas/claims.pdf",
+  "sha256": "486ee3304a951b34505f5fe6d7bc71434f5e47781812bec22238a60b815d2f79"
+ },
+ "environments": [
+  "claim",
+  "conjecture",
+  "corollary",
+  "lemma",
+  "proposition",
+  "theorem"
+ ],
+ "claim_order": [
+  "thm:eligibility",
+  "cor:rebind",
+  "thm:recompute",
+  "prop:correction",
+  "thm:execution",
+  "prop:residual",
+  "thm:certificate",
+  "cor:agreement",
+  "prop:full"
+ ],
+ "hosting": {
+  "decision": "local"
+ },
+ "reader": "atlas/reader.json",
+ "work": {
+  "thm:eligibility": {
+   "summary": "Every ballot that counts belongs to a holder on the record-date roll, and the three totals (for, against, abstaining) together never exceed the eligible weight $\\Omega$.",
+   "step": "The statement in `Statements/Claims.lean` is proved by `theorem1` and audited.",
+   "next": "Independent comparison of the Lean statement with the paper's wording.",
+   "status": "closed",
+   "updated": "2026-12-02T14:04:11Z",
+   "basis": "aligned",
+   "scope": "The Lean statement covers roll membership and the bound by Ω. That a ballot was authorised under a key held for the DID is the guard `s.key d = k` of `CastEnabled`: it holds by the definition of the transition and is not a conclusion of the Lean statement. Signature unforgeability, the proved import of the snapshot and the choice of the applicable snapshot are assumptions of the paper that the model does not contain.",
+   "sketch": "The only transition that records a ballot is the cast, whose guard requires the holder to be on the roll, so roll membership is an invariant of reachable states. The ballots are a function of the DID, so a holder has one effective ballot. By Theorem 2 the stored totals equal the totals recomputed over the roll, and each holder's weight is counted under at most one choice, which bounds their sum by $\\Omega$.",
+   "closure": {
+    "audit": "atlas/evidence/thm-eligibility.json",
+    "package": "lean",
+    "expected": "MetaMUI.Voting.Claims.Theorem1",
+    "declaration": "MetaMUI.Voting.theorem1",
+    "correspondence": "The Lean statement covers roll membership and the bound by Ω. That a ballot was authorised under a key held for the DID is the guard `s.key d = k` of `CastEnabled`: it holds by the definition of the transition and is not a conclusion of the Lean statement. Signature unforgeability, the proved import of the snapshot and the choice of the applicable snapshot are assumptions of the paper that the model does not contain."
+   },
+   "run_log": "atlas/evidence/thm-eligibility.log",
+   "checked_inputs": {
+    "lean/Contracts/Paper.lean": "19df87ad69c4fe997a6f4868381fba4cdae22985354e68da55c70eaa7eb845b2",
+    "lean/Examples/Hypotheses.lean": "b3bea2ba3001ca01076093cbe486d1b537788ab305fb1c2e3699bb51a82ca2b9",
+    "lean/Examples/Witness.lean": "5f528de6a1bcd40a84fd33e7bd0269323cb5ba3b0e8ca3c504531f3a6e614024",
+    "lean/Proofs/Certificate.lean": "37dfa6dc9f78d1883fb2b4fb20b83ee1aa0112b4f9233602840fb81a4fbadd52",
+    "lean/Proofs/Lemmas.lean": "8f46dfac0fde0e848d163657004aa76ee9651093085c9957e683838c6b317fd9",
+    "lean/Proofs/Voting.lean": "6c42f105d476e912975fec05509bf8be58a3ffdbbd41ca184c688d7f7a575d5e",
+    "lean/Statements/Certificate.lean": "62d28f069d63151513ab0f0917ea47ea49310a031701dcc51c15277f17897fa7",
+    "lean/Statements/Claims.lean": "fb48efda6f93808adcb6d20aef379869f35d26dffc386afa75b205d4a097e39c",
+    "lean/Statements/Model.lean": "1f5b76f02e051fd40f3d2752b82a6a0fa1768be7bc06f98975c036725f804a5d",
+    "lean/lake-manifest.json": "e3b8db64f8def02bf3f48e1e582f94287b57b2f7d557c70ace72687397c67e6b",
+    "lean/lakefile.toml": "9a19ccbea8d2cfeeb2d9e6ce2e0873556eb2816676c79b2effb5e98402b239b2",
+    "lean/lean-toolchain": "8f6680f8389e8adee06cb2bd44372c6d60dce0e8301630b61a99a5642d1bd71b"
+   }
+  },
+  "cor:rebind": {
+   "summary": "Replacing a holder's key changes no ballot, no tally, no status and no execution flag. The weights are fixed parameters of the agenda.",
+   "step": "The statement in `Statements/Claims.lean` is proved by `corollary1` and audited.",
+   "next": "Independent comparison of the Lean statement with the paper's wording.",
+   "status": "closed",
+   "updated": "2026-12-02T14:04:11Z",
+   "basis": "aligned",
+   "scope": "The paper also names key recovery and a change of signature algorithm. In the model all three are the same transition, a change of the key map.",
+   "sketch": "The key replacement writes only the key map. Every other field of the state is unchanged by definition, and the weights are parameters that no transition writes.",
+   "closure": {
+    "audit": "atlas/evidence/cor-rebind.json",
+    "package": "lean",
+    "expected": "MetaMUI.Voting.Claims.Corollary1",
+    "declaration": "MetaMUI.Voting.corollary1",
+    "correspondence": "The paper also names key recovery and a change of signature algorithm. In the model all three are the same transition, a change of the key map."
+   },
+   "run_log": "atlas/evidence/cor-rebind.log",
+   "checked_inputs": {
+    "lean/Contracts/Paper.lean": "19df87ad69c4fe997a6f4868381fba4cdae22985354e68da55c70eaa7eb845b2",
+    "lean/Examples/Hypotheses.lean": "b3bea2ba3001ca01076093cbe486d1b537788ab305fb1c2e3699bb51a82ca2b9",
+    "lean/Examples/Witness.lean": "5f528de6a1bcd40a84fd33e7bd0269323cb5ba3b0e8ca3c504531f3a6e614024",
+    "lean/Proofs/Certificate.lean": "37dfa6dc9f78d1883fb2b4fb20b83ee1aa0112b4f9233602840fb81a4fbadd52",
+    "lean/Proofs/Lemmas.lean": "8f46dfac0fde0e848d163657004aa76ee9651093085c9957e683838c6b317fd9",
+    "lean/Proofs/Voting.lean": "6c42f105d476e912975fec05509bf8be58a3ffdbbd41ca184c688d7f7a575d5e",
+    "lean/Statements/Certificate.lean": "62d28f069d63151513ab0f0917ea47ea49310a031701dcc51c15277f17897fa7",
+    "lean/Statements/Claims.lean": "fb48efda6f93808adcb6d20aef379869f35d26dffc386afa75b205d4a097e39c",
+    "lean/Statements/Model.lean": "1f5b76f02e051fd40f3d2752b82a6a0fa1768be7bc06f98975c036725f804a5d",
+    "lean/lake-manifest.json": "e3b8db64f8def02bf3f48e1e582f94287b57b2f7d557c70ace72687397c67e6b",
+    "lean/lakefile.toml": "9a19ccbea8d2cfeeb2d9e6ce2e0873556eb2816676c79b2effb5e98402b239b2",
+    "lean/lean-toolchain": "8f6680f8389e8adee06cb2bd44372c6d60dce0e8301630b61a99a5642d1bd71b"
+   }
+  },
+  "thm:recompute": {
+   "summary": "In every reachable state the tally that the ledger stores equals the tally recomputed from the effective ballots over the roll.",
+   "step": "The statement in `Statements/Claims.lean` is proved by `theorem2` and audited.",
+   "next": "Independent comparison of the Lean statement with the paper's wording.",
+   "status": "closed",
+   "updated": "2026-12-02T14:04:11Z",
+   "basis": "aligned",
+   "scope": "The paper adds that a reader can reproduce the tally from the recorded ballots and snapshot. The Lean statement is the equality itself, for the model's recomputation `tallyOf`.",
+   "sketch": "The equality holds initially, when there are no ballots. A cast removes the holder's previous contribution and adds the new one; because the roll has no duplicates the recomputed tally changes by exactly the same amounts, and the previous contribution never exceeds the stored tally. The other transitions do not touch ballots or tallies. The close also requires the equality as a guard.",
+   "closure": {
+    "audit": "atlas/evidence/thm-recompute.json",
+    "package": "lean",
+    "expected": "MetaMUI.Voting.Claims.Theorem2",
+    "declaration": "MetaMUI.Voting.theorem2",
+    "correspondence": "The paper adds that a reader can reproduce the tally from the recorded ballots and snapshot. The Lean statement is the equality itself, for the model's recomputation `tallyOf`."
+   },
+   "run_log": "atlas/evidence/thm-recompute.log",
+   "checked_inputs": {
+    "lean/Contracts/Paper.lean": "19df87ad69c4fe997a6f4868381fba4cdae22985354e68da55c70eaa7eb845b2",
+    "lean/Examples/Hypotheses.lean": "b3bea2ba3001ca01076093cbe486d1b537788ab305fb1c2e3699bb51a82ca2b9",
+    "lean/Examples/Witness.lean": "5f528de6a1bcd40a84fd33e7bd0269323cb5ba3b0e8ca3c504531f3a6e614024",
+    "lean/Proofs/Certificate.lean": "37dfa6dc9f78d1883fb2b4fb20b83ee1aa0112b4f9233602840fb81a4fbadd52",
+    "lean/Proofs/Lemmas.lean": "8f46dfac0fde0e848d163657004aa76ee9651093085c9957e683838c6b317fd9",
+    "lean/Proofs/Voting.lean": "6c42f105d476e912975fec05509bf8be58a3ffdbbd41ca184c688d7f7a575d5e",
+    "lean/Statements/Certificate.lean": "62d28f069d63151513ab0f0917ea47ea49310a031701dcc51c15277f17897fa7",
+    "lean/Statements/Claims.lean": "fb48efda6f93808adcb6d20aef379869f35d26dffc386afa75b205d4a097e39c",
+    "lean/Statements/Model.lean": "1f5b76f02e051fd40f3d2752b82a6a0fa1768be7bc06f98975c036725f804a5d",
+    "lean/lake-manifest.json": "e3b8db64f8def02bf3f48e1e582f94287b57b2f7d557c70ace72687397c67e6b",
+    "lean/lakefile.toml": "9a19ccbea8d2cfeeb2d9e6ce2e0873556eb2816676c79b2effb5e98402b239b2",
+    "lean/lean-toolchain": "8f6680f8389e8adee06cb2bd44372c6d60dce0e8301630b61a99a5642d1bd71b"
+   }
+  },
+  "prop:correction": {
+   "summary": "After an accepted ballot the holder's effective choice is the new one, whatever was recorded before, and a ballot whose revision does not exceed the recorded one is not accepted.",
+   "step": "The statement in `Statements/Claims.lean` is proved by `proposition1` and audited.",
+   "next": "Independent comparison of the Lean statement with the paper's wording.",
+   "status": "closed",
+   "updated": "2026-12-02T14:04:11Z",
+   "basis": "aligned",
+   "scope": "The paper's proposition concerns a holder who detects an unauthorised ballot, regains control of a key and has a higher revision accepted in time. The Lean statement covers the two ledger facts on which this relies. Detection, key recovery, propagation of the new key and timely acceptance are outside the model.",
+   "sketch": "An accepted ballot overwrites the holder's entry in the ballot map. The guard of the cast requires a revision strictly above the recorded one, so a stale revision is never enabled.",
+   "closure": {
+    "audit": "atlas/evidence/prop-correction.json",
+    "package": "lean",
+    "expected": "MetaMUI.Voting.Claims.Proposition1",
+    "declaration": "MetaMUI.Voting.proposition1",
+    "correspondence": "The paper's proposition concerns a holder who detects an unauthorised ballot, regains control of a key and has a higher revision accepted in time. The Lean statement covers the two ledger facts on which this relies. Detection, key recovery, propagation of the new key and timely acceptance are outside the model."
+   },
+   "run_log": "atlas/evidence/prop-correction.log",
+   "checked_inputs": {
+    "lean/Contracts/Paper.lean": "19df87ad69c4fe997a6f4868381fba4cdae22985354e68da55c70eaa7eb845b2",
+    "lean/Examples/Hypotheses.lean": "b3bea2ba3001ca01076093cbe486d1b537788ab305fb1c2e3699bb51a82ca2b9",
+    "lean/Examples/Witness.lean": "5f528de6a1bcd40a84fd33e7bd0269323cb5ba3b0e8ca3c504531f3a6e614024",
+    "lean/Proofs/Certificate.lean": "37dfa6dc9f78d1883fb2b4fb20b83ee1aa0112b4f9233602840fb81a4fbadd52",
+    "lean/Proofs/Lemmas.lean": "8f46dfac0fde0e848d163657004aa76ee9651093085c9957e683838c6b317fd9",
+    "lean/Proofs/Voting.lean": "6c42f105d476e912975fec05509bf8be58a3ffdbbd41ca184c688d7f7a575d5e",
+    "lean/Statements/Certificate.lean": "62d28f069d63151513ab0f0917ea47ea49310a031701dcc51c15277f17897fa7",
+    "lean/Statements/Claims.lean": "fb48efda6f93808adcb6d20aef379869f35d26dffc386afa75b205d4a097e39c",
+    "lean/Statements/Model.lean": "1f5b76f02e051fd40f3d2752b82a6a0fa1768be7bc06f98975c036725f804a5d",
+    "lean/lake-manifest.json": "e3b8db64f8def02bf3f48e1e582f94287b57b2f7d557c70ace72687397c67e6b",
+    "lean/lakefile.toml": "9a19ccbea8d2cfeeb2d9e6ce2e0873556eb2816676c79b2effb5e98402b239b2",
+    "lean/lean-toolchain": "8f6680f8389e8adee06cb2bd44372c6d60dce0e8301630b61a99a5642d1bd71b"
+   }
+  },
+  "thm:execution": {
+   "summary": "A close is enabled only when the stored tally equals the recomputed one and, if the rule holds, the balance covers the payment. Such a close executes the action exactly when the rule holds, with an exact debit. Nothing else can execute the action, nothing changes after the close, and a deposit always makes a pending close possible.",
+   "step": "The statement in `Statements/Claims.lean` is proved by `theorem3` and audited.",
+   "next": "Independent comparison of the Lean statement with the paper's wording.",
+   "status": "closed",
+   "updated": "2026-12-02T14:04:11Z",
+   "basis": "aligned",
+   "scope": "The designated action is a fixed payment from the organisation's balance. Other authorities of the organisation and the eventual inclusion of a close in a block are outside the model.",
+   "sketch": "Under the invariant an open agenda has executed nothing and paid nothing. When the rule holds the close sets the flag, records the amount and debits the balance in one transition; otherwise it changes the status only. The balance guard makes the debit exact. No other transition writes the flag or the amount paid, and every transition that could change them requires an open agenda. A deposit of the fixed amount satisfies the balance guard.",
+   "closure": {
+    "audit": "atlas/evidence/thm-execution.json",
+    "package": "lean",
+    "expected": "MetaMUI.Voting.Claims.Theorem3",
+    "declaration": "MetaMUI.Voting.theorem3",
+    "correspondence": "The designated action is a fixed payment from the organisation's balance. Other authorities of the organisation and the eventual inclusion of a close in a block are outside the model."
+   },
+   "run_log": "atlas/evidence/thm-execution.log",
+   "checked_inputs": {
+    "lean/Contracts/Paper.lean": "19df87ad69c4fe997a6f4868381fba4cdae22985354e68da55c70eaa7eb845b2",
+    "lean/Examples/Hypotheses.lean": "b3bea2ba3001ca01076093cbe486d1b537788ab305fb1c2e3699bb51a82ca2b9",
+    "lean/Examples/Witness.lean": "5f528de6a1bcd40a84fd33e7bd0269323cb5ba3b0e8ca3c504531f3a6e614024",
+    "lean/Proofs/Certificate.lean": "37dfa6dc9f78d1883fb2b4fb20b83ee1aa0112b4f9233602840fb81a4fbadd52",
+    "lean/Proofs/Lemmas.lean": "8f46dfac0fde0e848d163657004aa76ee9651093085c9957e683838c6b317fd9",
+    "lean/Proofs/Voting.lean": "6c42f105d476e912975fec05509bf8be58a3ffdbbd41ca184c688d7f7a575d5e",
+    "lean/Statements/Certificate.lean": "62d28f069d63151513ab0f0917ea47ea49310a031701dcc51c15277f17897fa7",
+    "lean/Statements/Claims.lean": "fb48efda6f93808adcb6d20aef379869f35d26dffc386afa75b205d4a097e39c",
+    "lean/Statements/Model.lean": "1f5b76f02e051fd40f3d2752b82a6a0fa1768be7bc06f98975c036725f804a5d",
+    "lean/lake-manifest.json": "e3b8db64f8def02bf3f48e1e582f94287b57b2f7d557c70ace72687397c67e6b",
+    "lean/lakefile.toml": "9a19ccbea8d2cfeeb2d9e6ce2e0873556eb2816676c79b2effb5e98402b239b2",
+    "lean/lean-toolchain": "8f6680f8389e8adee06cb2bd44372c6d60dce0e8301630b61a99a5642d1bd71b"
+   }
+  },
+  "thm:certificate": {
+   "summary": "If the reader's check accepts a certificate, and quorum signatures imply finality and inclusion proofs bind rows to a state root, then a finalised state of the reader's own chain holds this agenda as closed with exactly this tally, bound to the reader's chain instance and internally consistent.",
+   "step": "The statement in `Statements/Claims.lean` is proved by `Certificate.theorem4` and audited.",
+   "next": "Independent comparison of the Lean statement with the paper's wording.",
+   "status": "closed",
+   "updated": "2026-12-02T14:04:11Z",
+   "basis": "aligned",
+   "scope": "The verifier is abstract: signatures, finality and inclusion proofs are parameters with soundness hypotheses. The Lean statement concerns the agenda key that the certificate names. Comparing that key with the agenda the reader expects, and the comparisons of times, close block and eligible totals made by the implemented verifier, are not modelled. The paper's last sentence, which combines this result with Theorems 1 and 2, is not part of the Lean statement.",
+   "sketch": "The check is a conjunction of Boolean tests. Unfolding it yields the chain comparison, the quorum signature, the two inclusion proofs, the closed flag, the commitment equality and the arithmetic conditions. The soundness hypotheses turn the signature and the proofs into facts about the finalised state.",
+   "closure": {
+    "audit": "atlas/evidence/thm-certificate.json",
+    "package": "lean",
+    "expected": "MetaMUI.Voting.Claims.Theorem4",
+    "declaration": "MetaMUI.Voting.Certificate.theorem4",
+    "correspondence": "The verifier is abstract: signatures, finality and inclusion proofs are parameters with soundness hypotheses. The Lean statement concerns the agenda key that the certificate names. Comparing that key with the agenda the reader expects, and the comparisons of times, close block and eligible totals made by the implemented verifier, are not modelled. The paper's last sentence, which combines this result with Theorems 1 and 2, is not part of the Lean statement."
+   },
+   "run_log": "atlas/evidence/thm-certificate.log",
+   "checked_inputs": {
+    "lean/Contracts/Paper.lean": "19df87ad69c4fe997a6f4868381fba4cdae22985354e68da55c70eaa7eb845b2",
+    "lean/Examples/Hypotheses.lean": "b3bea2ba3001ca01076093cbe486d1b537788ab305fb1c2e3699bb51a82ca2b9",
+    "lean/Examples/Witness.lean": "5f528de6a1bcd40a84fd33e7bd0269323cb5ba3b0e8ca3c504531f3a6e614024",
+    "lean/Proofs/Certificate.lean": "37dfa6dc9f78d1883fb2b4fb20b83ee1aa0112b4f9233602840fb81a4fbadd52",
+    "lean/Proofs/Lemmas.lean": "8f46dfac0fde0e848d163657004aa76ee9651093085c9957e683838c6b317fd9",
+    "lean/Proofs/Voting.lean": "6c42f105d476e912975fec05509bf8be58a3ffdbbd41ca184c688d7f7a575d5e",
+    "lean/Statements/Certificate.lean": "62d28f069d63151513ab0f0917ea47ea49310a031701dcc51c15277f17897fa7",
+    "lean/Statements/Claims.lean": "fb48efda6f93808adcb6d20aef379869f35d26dffc386afa75b205d4a097e39c",
+    "lean/Statements/Model.lean": "1f5b76f02e051fd40f3d2752b82a6a0fa1768be7bc06f98975c036725f804a5d",
+    "lean/lake-manifest.json": "e3b8db64f8def02bf3f48e1e582f94287b57b2f7d557c70ace72687397c67e6b",
+    "lean/lakefile.toml": "9a19ccbea8d2cfeeb2d9e6ce2e0873556eb2816676c79b2effb5e98402b239b2",
+    "lean/lean-toolchain": "8f6680f8389e8adee06cb2bd44372c6d60dce0e8301630b61a99a5642d1bd71b"
+   }
+  },
+  "cor:agreement": {
+   "summary": "Two certificates accepted against the same signed commitment and agenda key carry the same agenda row and the same tally row.",
+   "step": "The statement in `Statements/Claims.lean` is proved by `Certificate.corollary2` and audited.",
+   "next": "Independent comparison of the Lean statement with the paper's wording.",
+   "status": "closed",
+   "updated": "2026-12-02T14:04:11Z",
+   "basis": "aligned",
+   "scope": "Agreement across different commitments is a protocol assumption of the paper and is not covered.",
+   "sketch": "The inclusion proofs of each accepted certificate place its rows in the state under the same root and key. The state holds one row per key, so the rows coincide.",
+   "closure": {
+    "audit": "atlas/evidence/cor-agreement.json",
+    "package": "lean",
+    "expected": "MetaMUI.Voting.Claims.Corollary2",
+    "declaration": "MetaMUI.Voting.Certificate.corollary2",
+    "correspondence": "Agreement across different commitments is a protocol assumption of the paper and is not covered."
+   },
+   "run_log": "atlas/evidence/cor-agreement.log",
+   "checked_inputs": {
+    "lean/Contracts/Paper.lean": "19df87ad69c4fe997a6f4868381fba4cdae22985354e68da55c70eaa7eb845b2",
+    "lean/Examples/Hypotheses.lean": "b3bea2ba3001ca01076093cbe486d1b537788ab305fb1c2e3699bb51a82ca2b9",
+    "lean/Examples/Witness.lean": "5f528de6a1bcd40a84fd33e7bd0269323cb5ba3b0e8ca3c504531f3a6e614024",
+    "lean/Proofs/Certificate.lean": "37dfa6dc9f78d1883fb2b4fb20b83ee1aa0112b4f9233602840fb81a4fbadd52",
+    "lean/Proofs/Lemmas.lean": "8f46dfac0fde0e848d163657004aa76ee9651093085c9957e683838c6b317fd9",
+    "lean/Proofs/Voting.lean": "6c42f105d476e912975fec05509bf8be58a3ffdbbd41ca184c688d7f7a575d5e",
+    "lean/Statements/Certificate.lean": "62d28f069d63151513ab0f0917ea47ea49310a031701dcc51c15277f17897fa7",
+    "lean/Statements/Claims.lean": "fb48efda6f93808adcb6d20aef379869f35d26dffc386afa75b205d4a097e39c",
+    "lean/Statements/Model.lean": "1f5b76f02e051fd40f3d2752b82a6a0fa1768be7bc06f98975c036725f804a5d",
+    "lean/lake-manifest.json": "e3b8db64f8def02bf3f48e1e582f94287b57b2f7d557c70ace72687397c67e6b",
+    "lean/lakefile.toml": "9a19ccbea8d2cfeeb2d9e6ce2e0873556eb2816676c79b2effb5e98402b239b2",
+    "lean/lean-toolchain": "8f6680f8389e8adee06cb2bd44372c6d60dce0e8301630b61a99a5642d1bd71b"
+   }
+  },
+  "prop:residual": {
+   "summary": "Given the ledger assumptions and the certificate hypotheses, no additional meeting operator is needed to authenticate the recording, the tally, the closed status or the certified rows.",
+   "sketch": "The paper argues from Theorems 1 and 2 (the named tally), Theorem 3 (the modelled action) and Theorem 4 (the binding of the certified rows to finalised state), and names the trust that remains with the validators, proof verification and the reader's anchor. The argument is informal.",
+   "step": "Not formalised.",
+   "next": "None planned: the paper does not claim a Lean proof of this result.",
+   "status": "open",
+   "updated": "2026-12-02T14:04:11Z",
+   "scope": "The paper states this as an informal argument over Theorems 1 to 4. It has no Lean counterpart."
+  },
+  "prop:full": {
+   "summary": "With authenticated historical key bindings and snapshot entries, a reader can verify the supplied ballots and recompute their tally.",
+   "sketch": "A full certificate would carry every effective ballot, the snapshot entries and the key-binding proofs, so that a reader could check each signature and weight and add the ballots up. The paper specifies it and does not implement it.",
+   "step": "Not formalised.",
+   "next": "None planned: the paper does not claim a Lean proof of this result.",
+   "status": "open",
+   "updated": "2026-12-02T14:04:11Z",
+   "scope": "The full certificate is part of the paper's model only and the implementation does not produce it. It has no Lean counterpart."
+  }
+ },
+ "proof_work": {
+  "mode": "paper"
+ },
+ "paper_overview": "The paper asks what a party that took no part in a shareholder meeting can verify about its tally from a short certificate. This atlas covers the paper's formal results: four theorems, two corollaries and three propositions. Seven have Lean proofs about a model of the protocol; two propositions are informal or concern a part that is only specified. The manuscript is unpublished and is not part of this repository: the Paper view shows the statements only.",
+ "folio": {
+  "short_title": "MetaMUI Voting",
+  "featured_claim": "thm:certificate"
+ }
+}

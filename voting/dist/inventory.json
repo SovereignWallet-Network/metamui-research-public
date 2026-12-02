@@ -1,0 +1,83 @@
+[
+  {
+    "id": "thm:eligibility",
+    "kind": "theorem",
+    "title": "Eligibility and uniqueness of effective named ballots",
+    "file": "atlas/claims.tex",
+    "line": 13,
+    "excerpt": "\\begin{theorem}[Eligibility and uniqueness of effective named ballots]\\label{thm:eligibility}\nUnder A-ledger, A-cross and A-sig, each effective ballot of a named agenda belongs to a DID in its designated record-date snapshot and was authorised under a key that the voting chain held for that DID at acceptance. The highest accepted revision determines one effective choice per DID. The sum of the three choice weights is at most the eligible total $\\Omega$. This statement authenticates the key and roll used by the ledger. Identity recovery and the choice of the applicable snapshot remain trust inputs.\n\\end{theorem}",
+    "adjacent_proof": false
+  },
+  {
+    "id": "cor:rebind",
+    "kind": "corollary",
+    "title": "Keys and weight are separate",
+    "file": "atlas/claims.tex",
+    "line": 17,
+    "excerpt": "\\begin{corollary}[Keys and weight are separate]\\label{cor:rebind}\nReplacing or recovering a key, or changing the signature algorithm, leaves $w(d)$ and every recorded ballot unchanged.\n\\end{corollary}",
+    "adjacent_proof": false
+  },
+  {
+    "id": "thm:recompute",
+    "kind": "theorem",
+    "title": "Recomputation in named voting",
+    "file": "atlas/claims.tex",
+    "line": 21,
+    "excerpt": "\\begin{theorem}[Recomputation in named voting]\\label{thm:recompute}\nIn every reachable state of the named-voting model the stored tally equals the tally computed from the effective ballots. At close the ledger checks the equality again. Given the recorded ballots and snapshot, a reader can independently reproduce that tally. A holder can inspect the latest accepted revision under its DID.\n\\end{theorem}",
+    "adjacent_proof": false
+  },
+  {
+    "id": "prop:correction",
+    "kind": "proposition",
+    "title": "Correction after unauthorised use of a key",
+    "file": "atlas/claims.tex",
+    "line": 25,
+    "excerpt": "\\begin{proposition}[Correction after unauthorised use of a key]\\label{prop:correction}\nIn a named agenda the holder can inspect the accepted choice under its DID. If it detects an unauthorised ballot, regains exclusive control of a valid key and has a higher revision accepted before the deadline, that revision determines its effective choice.\\\\\n\\end{proposition}",
+    "adjacent_proof": false
+  },
+  {
+    "id": "thm:execution",
+    "kind": "theorem",
+    "title": "Atomic execution in the model",
+    "file": "atlas/claims.tex",
+    "line": 29,
+    "excerpt": "\\begin{theorem}[Atomic execution in the model]\\label{thm:execution}\nFix an agenda's rule $\\rho$ and designated action $a$, the payment of a fixed amount. A close is valid only if the stored tally equals the recomputed one and, when $\\rho$ is satisfied, the organisation's balance covers the amount. If a valid close finalises, the tally is fixed; when $\\rho$ is satisfied, exactly one execution of $a$ is attributed to this agenda and the balance falls by exactly the amount. A defeated close produces no such execution and leaves the balance unchanged. A later close cannot execute the action again. When $\\rho$ is satisfied and the balance is short, a deposit makes the close valid.\n\\end{theorem}",
+    "adjacent_proof": false
+  },
+  {
+    "id": "prop:residual",
+    "kind": "proposition",
+    "title": "Residual trust for a fixed tally; informal argument",
+    "file": "atlas/claims.tex",
+    "line": 33,
+    "excerpt": "\\begin{proposition}[Residual trust for a fixed tally; informal argument]\\label{prop:residual}\nFix the designated agenda and snapshot, the accepted ballot history, the rule and an authenticated reader configuration. Under A-ledger, A-cross, A-sig and the certificate hypotheses of Theorem~4, no additional meeting operator is needed to authenticate the recording, the tally, the closed status or the certified tally rows: $\\mathcal{T}(s) = \\emptyset$ for $s \\in \\{\\mathrm{s3}, \\mathrm{s4}, \\mathrm{s5}, \\mathrm{s7}\\}$ in the sense of Definition~2. In the execution model, $\\mathcal{T}(\\mathrm{s6}) = \\emptyset$ for the effect attributed to a finalised close.\n\\end{proposition}",
+    "adjacent_proof": false
+  },
+  {
+    "id": "thm:certificate",
+    "kind": "theorem",
+    "title": "Soundness of the summary certificate",
+    "file": "atlas/claims.tex",
+    "line": 37,
+    "excerpt": "\\begin{theorem}[Soundness of the summary certificate]\\label{thm:certificate}\nAssume an authenticated height-specific reader anchor (A-anchor), signature unforgeability (A-sig), a finality rule under which an accepted quorum commitment authenticates a finalised state of the intended chain, and inclusion proofs that bind a row and its storage key to that state root. If the verifier accepts $\\mathrm{Cert}(V)$ for the expected agenda $V$, that state contains the closed agenda row of $V$ and the stated tally row. With A-ledger, A-cross and Theorems~1--2, the named tally is the weighted sum of the effective ballots under its designated snapshot. The reader's decision follows by applying its chosen rule.\n\\end{theorem}",
+    "adjacent_proof": false
+  },
+  {
+    "id": "cor:agreement",
+    "kind": "corollary",
+    "title": "Agreement at one commitment",
+    "file": "atlas/claims.tex",
+    "line": 41,
+    "excerpt": "\\begin{corollary}[Agreement at one commitment]\\label{cor:agreement}\nFor the same accepted commitment and expected agenda, two accepted certificates authenticate the same agenda and tally rows. Presentation can be delayed, and evidence at a given height can become stale. Commitment finality is a protocol assumption. The numerical threshold and signature unforgeability alone do not establish agreement across conflicting commitments.\n\\end{corollary}",
+    "adjacent_proof": false
+  },
+  {
+    "id": "prop:full",
+    "kind": "proposition",
+    "title": "Evidence in a full certificate, model only",
+    "file": "atlas/claims.tex",
+    "line": 45,
+    "excerpt": "\\begin{proposition}[Evidence in a full certificate, model only]\\label{prop:full}\nWith authenticated historical key bindings and snapshot entries, a reader can verify the signatures on the ballots supplied and recompute their weighted tally. If a colluding quorum can rewrite the bindings or snapshot, these records alone cannot establish who controlled a key or held the shares in the genuine history. A holder's signed ballot supports a complaint. Establishing wrongful omission additionally requires authenticated evidence of timely acceptance and of which revision remained effective at close. A ballot signed locally could have remained unsent or been superseded. Belenios illustrates the distinction by asking voters to compare a ballot tracker with the public record of accepted ballots~[19].\\\\\n\\end{proposition}",
+    "adjacent_proof": false
+  }
+]

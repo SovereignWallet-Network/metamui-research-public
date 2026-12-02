@@ -1,0 +1,2 @@
+$ elan run leanprover/lean4:v4.22.0 lake --no-cache build Proofs.Certificate +Examples.Hypotheses +Proofs.Voting +Statements.Claims
+Build completed successfully.

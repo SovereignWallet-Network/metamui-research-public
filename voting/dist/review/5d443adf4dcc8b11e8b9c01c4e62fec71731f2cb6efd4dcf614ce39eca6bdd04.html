@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agreement at one commitment · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>Manuscript, version 2.4 (unpublished); statements only · cor:agreement</p><h1>Agreement at one commitment</h1><p>Comparison pending</p><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>\begin{corollary}[Agreement at one commitment]\label{cor:agreement}
+For the same accepted commitment and expected agenda, two accepted certificates authenticate the same agenda and tally rows. Presentation can be delayed, and evidence at a given height can become stale. Commitment finality is a protocol assumption. The numerical threshold and signature unforgeability alone do not establish agreement across conflicting commitments.
+\end{corollary}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=2">Paper PDF</a> · <a href="../proofs/index.html#/claim/cor%3Aagreement?view=lean">Lean source and verification evidence</a></p><details><summary>Inspect the exact Lean statement and definitions</summary><details><summary>MetaMUI.Voting.Claims.Corollary2 · Statements/Claims.lean L101</summary><pre>/-- **Corollary 2 (agreement at one commitment).** Two certificates accepted against the same
+    signed commitment and agenda key carry the same agenda row and the same tally row, whoever
+    presented them. -/
+def Corollary2 : Prop :=
+  ∀ (Proof : Type) (quorumSigned : Config → Header → Bool)
+    (agendaAt : Nat → Nat → Option AgendaRow) (tallyAt : Nat → Nat → Option TallyRow)
+    (provesA : Nat → Nat → AgendaRow → Proof → Bool)
+    (provesT : Nat → Nat → TallyRow → Proof → Bool) (commit : Nat → Nat → Nat → Nat),
+    (∀ r k v π, provesA r k v π = true → agendaAt r k = some v) →
+    (∀ r k v π, provesT r k v π = true → tallyAt r k = some v) →
+    ∀ (cfg : Config) (c₁ c₂ : Cert Proof),
+      verify quorumSigned provesA provesT commit cfg c₁ = true →
+      verify quorumSigned provesA provesT commit cfg c₂ = true →
+      c₁.header = c₂.header → c₁.key = c₂.key →
+      c₁.agenda = c₂.agenda ∧ c₁.tally = c₂.tally</pre></details><details><summary>MetaMUI.Voting.Certificate.AgendaRow · Statements/Certificate.lean L23</summary><pre>structure AgendaRow where
+  closed : Bool
+  content : Nat
+  snapshot : Nat
+  deriving DecidableEq</pre></details><details><summary>MetaMUI.Voting.Certificate.AgendaRow.closed · Statements/Certificate.lean L24</summary><pre>  closed : Bool</pre></details><details><summary>MetaMUI.Voting.Certificate.AgendaRow.mk · Statements/Certificate.lean L23</summary><pre>structure AgendaRow where</pre></details><details><summary>MetaMUI.Voting.Certificate.Cert · Statements/Certificate.lean L38</summary><pre>/-- A summary certificate: unsigned labels, the signed commitment, the agenda key, and the
+    agenda and tally rows with their inclusion proofs. -/
+structure Cert (Proof : Type) where
+  chain : Nat
+  genesis : Nat
+  header : Header
+  key : Nat
+  agenda : AgendaRow
+  tally : TallyRow
+  proofA : Proof
+  proofT : Proof</pre></details><details><summary>MetaMUI.Voting.Certificate.Cert.agenda · Statements/Certificate.lean L45</summary><pre>  agenda : AgendaRow</pre></details><details><summary>MetaMUI.Voting.Certificate.Cert.chain · Statements/Certificate.lean L41</summary><pre>  chain : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.Cert.genesis · Statements/Certificate.lean L42</summary><pre>  genesis : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.Cert.header · Statements/Certificate.lean L43</summary><pre>  header : Header</pre></details><details><summary>MetaMUI.Voting.Certificate.Cert.key · Statements/Certificate.lean L44</summary><pre>  key : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.Cert.mk · Statements/Certificate.lean L40</summary><pre>structure Cert (Proof : Type) where</pre></details><details><summary>MetaMUI.Voting.Certificate.Cert.proofA · Statements/Certificate.lean L47</summary><pre>  proofA : Proof</pre></details><details><summary>MetaMUI.Voting.Certificate.Cert.proofT · Statements/Certificate.lean L48</summary><pre>  proofT : Proof</pre></details><details><summary>MetaMUI.Voting.Certificate.Cert.tally · Statements/Certificate.lean L46</summary><pre>  tally : TallyRow</pre></details><details><summary>MetaMUI.Voting.Certificate.Config · Statements/Certificate.lean L18</summary><pre>/-- The reader&#x27;s own configuration. -/
+structure Config where
+  chain : Nat
+  genesis : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.Config.chain · Statements/Certificate.lean L20</summary><pre>  chain : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.Config.genesis · Statements/Certificate.lean L21</summary><pre>  genesis : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.Config.mk · Statements/Certificate.lean L19</summary><pre>structure Config where</pre></details><details><summary>MetaMUI.Voting.Certificate.Header · Statements/Certificate.lean L12</summary><pre>/-- A signed commitment to a state of the voting chain. -/
+structure Header where
+  chain : Nat
+  root : Nat
+  deriving DecidableEq</pre></details><details><summary>MetaMUI.Voting.Certificate.Header.chain · Statements/Certificate.lean L14</summary><pre>  chain : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.Header.mk · Statements/Certificate.lean L13</summary><pre>structure Header where</pre></details><details><summary>MetaMUI.Voting.Certificate.Header.root · Statements/Certificate.lean L15</summary><pre>  root : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.TallyRow · Statements/Certificate.lean L29</summary><pre>structure TallyRow where
+  omega : Nat
+  yes : Nat
+  no : Nat
+  abstain : Nat
+  cast : Nat
+  commitment : Nat
+  deriving DecidableEq</pre></details><details><summary>MetaMUI.Voting.Certificate.TallyRow.abstain · Statements/Certificate.lean L33</summary><pre>  abstain : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.TallyRow.cast · Statements/Certificate.lean L34</summary><pre>  cast : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.TallyRow.commitment · Statements/Certificate.lean L35</summary><pre>  commitment : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.TallyRow.mk · Statements/Certificate.lean L29</summary><pre>structure TallyRow where</pre></details><details><summary>MetaMUI.Voting.Certificate.TallyRow.no · Statements/Certificate.lean L32</summary><pre>  no : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.TallyRow.omega · Statements/Certificate.lean L30</summary><pre>  omega : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.TallyRow.yes · Statements/Certificate.lean L31</summary><pre>  yes : Nat</pre></details><details><summary>MetaMUI.Voting.Certificate.verify · Statements/Certificate.lean L50</summary><pre>/-- The reader&#x27;s check. It reads the certificate and the reader&#x27;s own configuration only. -/
+def verify {Proof : Type} (quorumSigned : Config → Header → Bool)
+    (provesA : Nat → Nat → AgendaRow → Proof → Bool)
+    (provesT : Nat → Nat → TallyRow → Proof → Bool)
+    (commit : Nat → Nat → Nat → Nat) (cfg : Config) (c : Cert Proof) : Bool :=
+  c.chain == cfg.chain &amp;&amp; c.genesis == cfg.genesis
+    &amp;&amp; c.header.chain == cfg.chain
+    &amp;&amp; quorumSigned cfg c.header
+    &amp;&amp; provesA c.header.root c.key c.agenda c.proofA
+    &amp;&amp; provesT c.header.root c.key c.tally c.proofT
+    &amp;&amp; c.agenda.closed
+    &amp;&amp; c.tally.commitment == commit cfg.chain cfg.genesis c.key
+    &amp;&amp; c.tally.yes + c.tally.no + c.tally.abstain == c.tally.cast
+    &amp;&amp; decide (c.tally.cast ≤ c.tally.omega)</pre></details></details><details><summary>Inspect the checked hypotheses example · MetaMUI.Voting.Witness.hyp_corollary2 · Examples/Hypotheses.lean L68</summary><p>Proves: <code>∃ Proof quorumSigned agendaAt tallyAt provesA provesT commit cfg c₁ c₂,
+  (∀ (r k : Nat) (v : MetaMUI.Voting.Certificate.AgendaRow) (π : Proof),
+      provesA r k v π = true → agendaAt r k = some v) ∧
+    (∀ (r k : Nat) (v : MetaMUI.Voting.Certificate.TallyRow) (π : Proof),
+        provesT r k v π = true → tallyAt r k = some v) ∧
+      MetaMUI.Voting.Certificate.verify quorumSigned provesA provesT commit cfg c₁ = true ∧
+        MetaMUI.Voting.Certificate.verify quorumSigned provesA provesT commit cfg c₂ = true ∧
+          c₁.header = c₂.header ∧ c₁.key = c₂.key</code></p><pre>theorem hyp_corollary2 :
+    ∃ (Proof : Type) (quorumSigned : Config → Header → Bool)
+      (agendaAt : Nat → Nat → Option AgendaRow) (tallyAt : Nat → Nat → Option TallyRow)
+      (provesA : Nat → Nat → AgendaRow → Proof → Bool)
+      (provesT : Nat → Nat → TallyRow → Proof → Bool) (commit : Nat → Nat → Nat → Nat)
+      (cfg : Config) (c₁ c₂ : Cert Proof),
+      (∀ r k v π, provesA r k v π = true → agendaAt r k = some v) ∧
+      (∀ r k v π, provesT r k v π = true → tallyAt r k = some v) ∧
+      verify quorumSigned provesA provesT commit cfg c₁ = true ∧
+      verify quorumSigned provesA provesT commit cfg c₂ = true ∧
+      c₁.header = c₂.header ∧ c₁.key = c₂.key :=
+  have h := Witness.Certificate.witness_certificate_accepted
+  ⟨Unit, Witness.Certificate.quorumSigned, Witness.Certificate.agendaAt,
+    Witness.Certificate.tallyAt, Witness.Certificate.provesA, Witness.Certificate.provesT,
+    Witness.Certificate.commit, Witness.Certificate.cfg, Witness.Certificate.cert,
+    Witness.Certificate.cert, h.2.1, h.2.2.1, h.2.2.2, h.2.2.2, rfl, rfl⟩</pre></details><p><strong>Next action · Proof agent</strong><br>Prepare independent paper and Lean readings.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

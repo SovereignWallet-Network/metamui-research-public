@@ -11,7 +11,7 @@ This directory is a Lake project with no dependency beyond the Lean core library
 | `Statements` | `Statements/Model.lean`, `Statements/Certificate.lean` | definitions: the voting state machine, the certificate and the reader's check | 198 lines |
 | | `Statements/Claims.lean` | the paper's results, one `Prop` each | 117 lines, 7 statements |
 | `Proofs` | `Proofs/Lemmas.lean`, `Proofs/Voting.lean`, `Proofs/Certificate.lean` | proofs of those statements | 374 lines, 34 theorems |
-| `Examples` | `Examples/Witness.lean` | concrete instances showing that the hypotheses of the results can hold together | 201 lines, 19 theorems |
+| `Examples` | `Examples/Witness.lean`, `Examples/Hypotheses.lean` | concrete instances, and for each result a proof that its hypotheses hold together on them | 286 lines, 26 theorems |
 
 No file contains `sorry` or a custom axiom.
 
@@ -53,6 +53,10 @@ Results of the paper without a Lean counterpart: the remark on late ballots, Pro
 | `witness_defeated_close` | a reachable closed state in which the rule failed (30 for, 50 against), nothing was executed, nothing paid and the balance unchanged |
 | `witness_close_waits_for_funds` | a reachable open state with a passing resolution in which the close is not enabled because the balance does not cover the payment, and the same agenda closed and paid after a deposit |
 | `Certificate.witness_certificate_accepted` | an instance in which the three soundness hypotheses of Theorem 4 hold and the reader accepts a certificate |
+
+`Examples/Hypotheses.lean` then proves, for each of the seven results, that its hypotheses are satisfied together by these instances (`hyp_theorem1`, `hyp_corollary1`, `hyp_theorem2`, `hyp_proposition1`, `hyp_theorem3`, `hyp_theorem4`, `hyp_corollary2`). The form of each proposition is the one that the Proof Atlas audit derives from the statement.
+
+`Contracts/Paper.lean` is the contract file of that audit. It imports the statements, the proofs and the examples and defines nothing; it is not a build target.
 
 ## Scope and limitations
 

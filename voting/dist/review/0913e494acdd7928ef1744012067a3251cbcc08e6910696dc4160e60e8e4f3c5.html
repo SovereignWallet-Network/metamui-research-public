@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Correction after unauthorised use of a key · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>Manuscript, version 2.4 (unpublished); statements only · prop:correction</p><h1>Correction after unauthorised use of a key</h1><p>Comparison pending</p><section><h2>Lean default values</h2><ul><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on Nat in <code>MetaMUI.Voting.castEffect</code> (Statements/Model.lean L78) · a − b = 0 when b &gt; a</li></ul></section><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>\begin{proposition}[Correction after unauthorised use of a key]\label{prop:correction}
+In a named agenda the holder can inspect the accepted choice under its DID. If it detects an unauthorised ballot, regains exclusive control of a valid key and has a higher revision accepted before the deadline, that revision determines its effective choice.\\
+\end{proposition}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=1">Paper PDF</a> · <a href="../proofs/index.html#/claim/prop%3Acorrection?view=lean">Lean source and verification evidence</a></p><details><summary>Inspect the exact Lean statement and definitions</summary><details><summary>MetaMUI.Voting.Claims.Proposition1 · Statements/Claims.lean L38</summary><pre>/-- **Proposition 1 (correction after unauthorised use of a key).** After an accepted ballot the
+    holder&#x27;s effective choice is the new one, whatever was recorded before; and a ballot whose
+    revision does not exceed the recorded one is not accepted. -/
+def Proposition1 : Prop :=
+  (∀ (p : Params) (s : State) (d : DID) (c : Choice) (r : Nat),
+    (castEffect p s d c r).ballot d = some c) ∧
+  (∀ (p : Params) (s : State) (d : DID) (r : Nat) (k : Key),
+    r ≤ s.rev d → ¬ CastEnabled p s d r k)</pre></details><details><summary>MetaMUI.Voting.CastEnabled · Statements/Model.lean L99</summary><pre>/-- Guard of the cast transition. `k` is the key under which the ballot is signed. -/
+def CastEnabled (p : Params) (s : State) (d : DID) (r : Nat) (k : Key) : Prop :=
+  s.status = .opened ∧ s.now &lt; p.tEnd ∧ d ∈ p.roll ∧ s.key d = k ∧ s.rev d &lt; r</pre></details><details><summary>MetaMUI.Voting.Choice · Statements/Model.lean L22</summary><pre>inductive Choice where
+  | yes | no | abstain
+  deriving DecidableEq, Repr</pre></details><details><summary>MetaMUI.Voting.Choice.abstain · Statements/Model.lean L23</summary><pre>  | yes | no | abstain</pre></details><details><summary>MetaMUI.Voting.DID · Statements/Model.lean L19</summary><pre>abbrev DID := Nat</pre></details><details><summary>MetaMUI.Voting.Key · Statements/Model.lean L20</summary><pre>abbrev Key := Nat</pre></details><details><summary>MetaMUI.Voting.Params · Statements/Model.lean L52</summary><pre>/-- Fixed at agenda creation. `rule Ω Y N A` is the resolution rule; `amount` is the bound action. -/
+structure Params where
+  roll : List DID
+  nodup : roll.Nodup
+  w : DID → Nat
+  tEnd : Nat
+  rule : Nat → Nat → Nat → Nat → Bool
+  amount : Nat</pre></details><details><summary>MetaMUI.Voting.Params.mk · Statements/Model.lean L53</summary><pre>structure Params where</pre></details><details><summary>MetaMUI.Voting.Params.roll · Statements/Model.lean L54</summary><pre>  roll : List DID</pre></details><details><summary>MetaMUI.Voting.Params.tEnd · Statements/Model.lean L57</summary><pre>  tEnd : Nat</pre></details><details><summary>MetaMUI.Voting.Params.w · Statements/Model.lean L56</summary><pre>  w : DID → Nat</pre></details><details><summary>MetaMUI.Voting.State · Statements/Model.lean L61</summary><pre>structure State where
+  status : Status
+  ballot : DID → Option Choice
+  rev : DID → Nat
+  stored : Choice → Nat
+  key : DID → Key
+  now : Nat
+  balance : Nat
+  paid : Nat
+  executed : Bool</pre></details><details><summary>MetaMUI.Voting.State.balance · Statements/Model.lean L68</summary><pre>  balance : Nat</pre></details><details><summary>MetaMUI.Voting.State.ballot · Statements/Model.lean L63</summary><pre>  ballot : DID → Option Choice</pre></details><details><summary>MetaMUI.Voting.State.executed · Statements/Model.lean L70</summary><pre>  executed : Bool</pre></details><details><summary>MetaMUI.Voting.State.key · Statements/Model.lean L66</summary><pre>  key : DID → Key</pre></details><details><summary>MetaMUI.Voting.State.mk · Statements/Model.lean L61</summary><pre>structure State where</pre></details><details><summary>MetaMUI.Voting.State.now · Statements/Model.lean L67</summary><pre>  now : Nat</pre></details><details><summary>MetaMUI.Voting.State.paid · Statements/Model.lean L69</summary><pre>  paid : Nat</pre></details><details><summary>MetaMUI.Voting.State.rev · Statements/Model.lean L64</summary><pre>  rev : DID → Nat</pre></details><details><summary>MetaMUI.Voting.State.status · Statements/Model.lean L62</summary><pre>  status : Status</pre></details><details><summary>MetaMUI.Voting.State.stored · Statements/Model.lean L65</summary><pre>  stored : Choice → Nat</pre></details><details><summary>MetaMUI.Voting.Status · Statements/Model.lean L48</summary><pre>inductive Status where
+  | opened | closed
+  deriving DecidableEq, Repr</pre></details><details><summary>MetaMUI.Voting.Status.closed · Statements/Model.lean L49</summary><pre>  | opened | closed</pre></details><details><summary>MetaMUI.Voting.castEffect · Statements/Model.lean L78</summary><pre>/-- An accepted ballot: the holder&#x27;s previous contribution leaves the stored tally and the new
+    one enters it. -/
+def castEffect (p : Params) (s : State) (d : DID) (c : Choice) (r : Nat) : State :=
+  { s with
+    ballot := upd s.ballot d (some c)
+    rev := fun e =&gt; if e = d then r else s.rev e
+    stored := fun c&#x27; =&gt;
+      s.stored c&#x27; - contrib (p.w d) (s.ballot d) c&#x27; + contrib (p.w d) (some c) c&#x27; }</pre></details><details><summary>MetaMUI.Voting.contrib · Statements/Model.lean L28</summary><pre>/-- Contribution of one holder of weight `w` with effective ballot `b` to choice `c`. -/
+def contrib (w : Nat) (b : Option Choice) (c : Choice) : Nat :=
+  if b = some c then w else 0</pre></details><details><summary>MetaMUI.Voting.instDecidableEqChoice · Statements/Model.lean L24</summary><pre>  deriving DecidableEq, Repr</pre></details><details><summary>MetaMUI.Voting.upd · Statements/Model.lean L42</summary><pre>/-- Replace the effective ballot of `d`. -/
+def upd (b : DID → Option Choice) (d : DID) (x : Option Choice) : DID → Option Choice :=
+  fun e =&gt; if e = d then x else b e</pre></details></details><details><summary>Inspect the checked hypotheses example · MetaMUI.Voting.Witness.hyp_proposition1 · Examples/Hypotheses.lean L25</summary><p>Proves: <code>(∃ p s d c r, True) ∧ ∃ p s d r k, r ≤ s.rev d</code></p><pre>/-- The second part is a stale revision: holder 2 is at revision 2 in `s3`, and 1 ≤ 2. -/
+theorem hyp_proposition1 :
+    (∃ (_ : Params) (_ : State) (_ : DID) (_ : Choice) (_ : Nat), True) ∧
+    ∃ (_ : Params) (s : State) (d : DID) (r : Nat) (_ : Key), r ≤ s.rev d :=
+  ⟨⟨p, s3, 2, .yes, 2, trivial⟩, ⟨p, s3, 2, 1, 0, by decide⟩⟩</pre></details><p><strong>Next action · Proof agent</strong><br>Prepare independent paper and Lean readings.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

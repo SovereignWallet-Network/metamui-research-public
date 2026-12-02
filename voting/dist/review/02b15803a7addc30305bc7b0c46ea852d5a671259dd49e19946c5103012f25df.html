@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Keys and weight are separate · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>Manuscript, version 2.4 (unpublished); statements only · cor:rebind</p><h1>Keys and weight are separate</h1><p>Comparison pending</p><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>\begin{corollary}[Keys and weight are separate]\label{cor:rebind}
+Replacing or recovering a key, or changing the signature algorithm, leaves $w(d)$ and every recorded ballot unchanged.
+\end{corollary}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=1">Paper PDF</a> · <a href="../proofs/index.html#/claim/cor%3Arebind?view=lean">Lean source and verification evidence</a></p><details><summary>Inspect the exact Lean statement and definitions</summary><details><summary>MetaMUI.Voting.Claims.Corollary1 · Statements/Claims.lean L24</summary><pre>/-- **Corollary 1 (keys and weight are separate).** Replacing a key changes no ballot, tally,
+    status or execution flag. The weights are parameters of the agenda and no transition
+    writes them. -/
+def Corollary1 : Prop :=
+  ∀ (s : State) (d : DID) (k : Key),
+    (rebindEffect s d k).ballot = s.ballot ∧ (rebindEffect s d k).stored = s.stored ∧
+    (rebindEffect s d k).status = s.status ∧ (rebindEffect s d k).executed = s.executed</pre></details><details><summary>MetaMUI.Voting.Choice · Statements/Model.lean L22</summary><pre>inductive Choice where
+  | yes | no | abstain
+  deriving DecidableEq, Repr</pre></details><details><summary>MetaMUI.Voting.Choice.abstain · Statements/Model.lean L23</summary><pre>  | yes | no | abstain</pre></details><details><summary>MetaMUI.Voting.DID · Statements/Model.lean L19</summary><pre>abbrev DID := Nat</pre></details><details><summary>MetaMUI.Voting.Key · Statements/Model.lean L20</summary><pre>abbrev Key := Nat</pre></details><details><summary>MetaMUI.Voting.State · Statements/Model.lean L61</summary><pre>structure State where
+  status : Status
+  ballot : DID → Option Choice
+  rev : DID → Nat
+  stored : Choice → Nat
+  key : DID → Key
+  now : Nat
+  balance : Nat
+  paid : Nat
+  executed : Bool</pre></details><details><summary>MetaMUI.Voting.State.balance · Statements/Model.lean L68</summary><pre>  balance : Nat</pre></details><details><summary>MetaMUI.Voting.State.ballot · Statements/Model.lean L63</summary><pre>  ballot : DID → Option Choice</pre></details><details><summary>MetaMUI.Voting.State.executed · Statements/Model.lean L70</summary><pre>  executed : Bool</pre></details><details><summary>MetaMUI.Voting.State.key · Statements/Model.lean L66</summary><pre>  key : DID → Key</pre></details><details><summary>MetaMUI.Voting.State.mk · Statements/Model.lean L61</summary><pre>structure State where</pre></details><details><summary>MetaMUI.Voting.State.now · Statements/Model.lean L67</summary><pre>  now : Nat</pre></details><details><summary>MetaMUI.Voting.State.paid · Statements/Model.lean L69</summary><pre>  paid : Nat</pre></details><details><summary>MetaMUI.Voting.State.rev · Statements/Model.lean L64</summary><pre>  rev : DID → Nat</pre></details><details><summary>MetaMUI.Voting.State.status · Statements/Model.lean L62</summary><pre>  status : Status</pre></details><details><summary>MetaMUI.Voting.State.stored · Statements/Model.lean L65</summary><pre>  stored : Choice → Nat</pre></details><details><summary>MetaMUI.Voting.Status · Statements/Model.lean L48</summary><pre>inductive Status where
+  | opened | closed
+  deriving DecidableEq, Repr</pre></details><details><summary>MetaMUI.Voting.Status.closed · Statements/Model.lean L49</summary><pre>  | opened | closed</pre></details><details><summary>MetaMUI.Voting.rebindEffect · Statements/Model.lean L87</summary><pre>/-- A key replacement writes the key map and nothing else. -/
+def rebindEffect (s : State) (d : DID) (k : Key) : State :=
+  { s with key := fun e =&gt; if e = d then k else s.key e }</pre></details></details><details><summary>Inspect the checked hypotheses example · MetaMUI.Voting.Witness.hyp_corollary1 · Examples/Hypotheses.lean L19</summary><p>Proves: <code>∃ s d k, True</code></p><pre>theorem hyp_corollary1 : ∃ (_ : State) (_ : DID) (_ : Key), True :=
+  ⟨s3, 1, 9, trivial⟩</pre></details><p><strong>Next action · Proof agent</strong><br>Prepare independent paper and Lean readings.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

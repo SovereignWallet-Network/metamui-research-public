@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eligibility and uniqueness of effective named ballots · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>Manuscript, version 2.4 (unpublished); statements only · thm:eligibility</p><h1>Eligibility and uniqueness of effective named ballots</h1><p>Comparison pending</p><section><h2>Lean default values</h2><ul><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on Nat in <code>MetaMUI.Voting.castEffect</code> (Statements/Model.lean L78) · a − b = 0 when b &gt; a</li><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on Nat in <code>MetaMUI.Voting.execState</code> (Statements/Model.lean L91) · a − b = 0 when b &gt; a</li></ul></section><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>\begin{theorem}[Eligibility and uniqueness of effective named ballots]\label{thm:eligibility}
+Under A-ledger, A-cross and A-sig, each effective ballot of a named agenda belongs to a DID in its designated record-date snapshot and was authorised under a key that the voting chain held for that DID at acceptance. The highest accepted revision determines one effective choice per DID. The sum of the three choice weights is at most the eligible total $\Omega$. This statement authenticates the key and roll used by the ledger. Identity recovery and the choice of the applicable snapshot remain trust inputs.
+\end{theorem}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=1">Paper PDF</a> · <a href="../proofs/index.html#/claim/thm%3Aeligibility?view=lean">Lean source and verification evidence</a></p><details><summary>Inspect the exact Lean statement and definitions</summary><details><summary>MetaMUI.Voting.Claims.Theorem1 · Statements/Claims.lean L15</summary><pre>/-- **Theorem 1 (eligibility and uniqueness of effective named ballots).** In every reachable
+    state each effective ballot belongs to a holder on the record-date roll, and the three
+    totals together never exceed the eligible weight Ω. A holder has one effective ballot by
+    construction: the ballots are a function of the DID. -/
+def Theorem1 : Prop :=
+  ∀ (p : Params) (s : State), Reachable p s →
+    (∀ d c, s.ballot d = some c → d ∈ p.roll) ∧
+    s.stored .yes + s.stored .no + s.stored .abstain ≤ Omega p</pre></details><details><summary>MetaMUI.Voting.CastEnabled · Statements/Model.lean L99</summary><pre>/-- Guard of the cast transition. `k` is the key under which the ballot is signed. -/
+def CastEnabled (p : Params) (s : State) (d : DID) (r : Nat) (k : Key) : Prop :=
+  s.status = .opened ∧ s.now &lt; p.tEnd ∧ d ∈ p.roll ∧ s.key d = k ∧ s.rev d &lt; r</pre></details><details><summary>MetaMUI.Voting.Choice · Statements/Model.lean L22</summary><pre>inductive Choice where
+  | yes | no | abstain
+  deriving DecidableEq, Repr</pre></details><details><summary>MetaMUI.Voting.Choice.abstain · Statements/Model.lean L23</summary><pre>  | yes | no | abstain</pre></details><details><summary>MetaMUI.Voting.CloseEnabled · Statements/Model.lean L103</summary><pre>/-- Guard of the close transition. It has no signer: anyone may close at or after `tEnd`.
+    The stored tally must equal the recomputed one, and when the rule holds the organisation&#x27;s
+    balance must cover the payment, so that the close and the payment happen together or not
+    at all. -/
+def CloseEnabled (p : Params) (s : State) : Prop :=
+  s.status = .opened ∧ p.tEnd ≤ s.now ∧
+  (∀ c, s.stored c = tallyOf p.w s.ballot c p.roll) ∧
+  (passes p s = true → p.amount ≤ s.balance)</pre></details><details><summary>MetaMUI.Voting.DID · Statements/Model.lean L19</summary><pre>abbrev DID := Nat</pre></details><details><summary>MetaMUI.Voting.Key · Statements/Model.lean L20</summary><pre>abbrev Key := Nat</pre></details><details><summary>MetaMUI.Voting.Omega · Statements/Model.lean L72</summary><pre>def Omega (p : Params) : Nat := total p.w p.roll</pre></details><details><summary>MetaMUI.Voting.Params · Statements/Model.lean L52</summary><pre>/-- Fixed at agenda creation. `rule Ω Y N A` is the resolution rule; `amount` is the bound action. -/
+structure Params where
+  roll : List DID
+  nodup : roll.Nodup
+  w : DID → Nat
+  tEnd : Nat
+  rule : Nat → Nat → Nat → Nat → Bool
+  amount : Nat</pre></details><details><summary>MetaMUI.Voting.Params.amount · Statements/Model.lean L59</summary><pre>  amount : Nat</pre></details><details><summary>MetaMUI.Voting.Params.mk · Statements/Model.lean L53</summary><pre>structure Params where</pre></details><details><summary>MetaMUI.Voting.Params.roll · Statements/Model.lean L54</summary><pre>  roll : List DID</pre></details><details><summary>MetaMUI.Voting.Params.rule · Statements/Model.lean L58</summary><pre>  rule : Nat → Nat → Nat → Nat → Bool</pre></details><details><summary>MetaMUI.Voting.Params.tEnd · Statements/Model.lean L57</summary><pre>  tEnd : Nat</pre></details><details><summary>MetaMUI.Voting.Params.w · Statements/Model.lean L56</summary><pre>  w : DID → Nat</pre></details><details><summary>MetaMUI.Voting.Reachable · Statements/Model.lean L129</summary><pre>inductive Reachable (p : Params) : State → Prop where
+  | init (key : DID → Key) (balance : Nat) : Reachable p (init key balance)
+  | step {s s&#x27; : State} : Reachable p s → Step p s s&#x27; → Reachable p s&#x27;</pre></details><details><summary>MetaMUI.Voting.Reachable.init · Statements/Model.lean L130</summary><pre>  | init (key : DID → Key) (balance : Nat) : Reachable p (init key balance)</pre></details><details><summary>MetaMUI.Voting.Reachable.step · Statements/Model.lean L131</summary><pre>  | step {s s&#x27; : State} : Reachable p s → Step p s s&#x27; → Reachable p s&#x27;</pre></details><details><summary>MetaMUI.Voting.State · Statements/Model.lean L61</summary><pre>structure State where
+  status : Status
+  ballot : DID → Option Choice
+  rev : DID → Nat
+  stored : Choice → Nat
+  key : DID → Key
+  now : Nat
+  balance : Nat
+  paid : Nat
+  executed : Bool</pre></details><details><summary>MetaMUI.Voting.State.balance · Statements/Model.lean L68</summary><pre>  balance : Nat</pre></details><details><summary>MetaMUI.Voting.State.ballot · Statements/Model.lean L63</summary><pre>  ballot : DID → Option Choice</pre></details><details><summary>MetaMUI.Voting.State.executed · Statements/Model.lean L70</summary><pre>  executed : Bool</pre></details><details><summary>MetaMUI.Voting.State.key · Statements/Model.lean L66</summary><pre>  key : DID → Key</pre></details><details><summary>MetaMUI.Voting.State.mk · Statements/Model.lean L61</summary><pre>structure State where</pre></details><details><summary>MetaMUI.Voting.State.now · Statements/Model.lean L67</summary><pre>  now : Nat</pre></details><details><summary>MetaMUI.Voting.State.paid · Statements/Model.lean L69</summary><pre>  paid : Nat</pre></details><details><summary>MetaMUI.Voting.State.rev · Statements/Model.lean L64</summary><pre>  rev : DID → Nat</pre></details><details><summary>MetaMUI.Voting.State.status · Statements/Model.lean L62</summary><pre>  status : Status</pre></details><details><summary>MetaMUI.Voting.State.stored · Statements/Model.lean L65</summary><pre>  stored : Choice → Nat</pre></details><details><summary>MetaMUI.Voting.Status · Statements/Model.lean L48</summary><pre>inductive Status where
+  | opened | closed
+  deriving DecidableEq, Repr</pre></details><details><summary>MetaMUI.Voting.Status.closed · Statements/Model.lean L49</summary><pre>  | opened | closed</pre></details><details><summary>MetaMUI.Voting.Step · Statements/Model.lean L112</summary><pre>/-- Ledger transitions. -/
+inductive Step (p : Params) : State → State → Prop where
+  | cast (s : State) (d : DID) (c : Choice) (r : Nat) (k : Key) (h : CastEnabled p s d r k) :
+      Step p s (castEffect p s d c r)
+  | rebind (s : State) (d : DID) (k : Key) :
+      Step p s (rebindEffect s d k)
+  | tick (s : State) (t : Nat) (h : s.now ≤ t) :
+      Step p s { s with now := t }
+  | deposit (s : State) (n : Nat) :
+      Step p s { s with balance := s.balance + n }
+  | close (s : State) (h : CloseEnabled p s) :
+      Step p s (closeEffect p s)</pre></details><details><summary>MetaMUI.Voting.Step.cast · Statements/Model.lean L114</summary><pre>  | cast (s : State) (d : DID) (c : Choice) (r : Nat) (k : Key) (h : CastEnabled p s d r k) :
+      Step p s (castEffect p s d c r)</pre></details><details><summary>MetaMUI.Voting.Step.close · Statements/Model.lean L122</summary><pre>  | close (s : State) (h : CloseEnabled p s) :
+      Step p s (closeEffect p s)</pre></details><details><summary>MetaMUI.Voting.Step.deposit · Statements/Model.lean L120</summary><pre>  | deposit (s : State) (n : Nat) :
+      Step p s { s with balance := s.balance + n }</pre></details><details><summary>MetaMUI.Voting.Step.rebind · Statements/Model.lean L116</summary><pre>  | rebind (s : State) (d : DID) (k : Key) :
+      Step p s (rebindEffect s d k)</pre></details><details><summary>MetaMUI.Voting.Step.tick · Statements/Model.lean L118</summary><pre>  | tick (s : State) (t : Nat) (h : s.now ≤ t) :
+      Step p s { s with now := t }</pre></details><details><summary>MetaMUI.Voting.castEffect · Statements/Model.lean L78</summary><pre>/-- An accepted ballot: the holder&#x27;s previous contribution leaves the stored tally and the new
+    one enters it. -/
+def castEffect (p : Params) (s : State) (d : DID) (c : Choice) (r : Nat) : State :=
+  { s with
+    ballot := upd s.ballot d (some c)
+    rev := fun e =&gt; if e = d then r else s.rev e
+    stored := fun c&#x27; =&gt;
+      s.stored c&#x27; - contrib (p.w d) (s.ballot d) c&#x27; + contrib (p.w d) (some c) c&#x27; }</pre></details><details><summary>MetaMUI.Voting.closeEffect · Statements/Model.lean L95</summary><pre>/-- The close: the action is executed when the rule holds, and only the status changes otherwise. -/
+def closeEffect (p : Params) (s : State) : State :=
+  if passes p s then execState p s else { s with status := .closed }</pre></details><details><summary>MetaMUI.Voting.contrib · Statements/Model.lean L28</summary><pre>/-- Contribution of one holder of weight `w` with effective ballot `b` to choice `c`. -/
+def contrib (w : Nat) (b : Option Choice) (c : Choice) : Nat :=
+  if b = some c then w else 0</pre></details><details><summary>MetaMUI.Voting.execState · Statements/Model.lean L91</summary><pre>/-- The bound action: the flag is set and the fixed amount leaves the organisation&#x27;s balance. -/
+def execState (p : Params) (s : State) : State :=
+  { s with status := .closed, executed := true, paid := p.amount, balance := s.balance - p.amount }</pre></details><details><summary>MetaMUI.Voting.init · Statements/Model.lean L125</summary><pre>def init (key : DID → Key) (balance : Nat) : State :=
+  { status := .opened, ballot := fun _ =&gt; none, rev := fun _ =&gt; 0, stored := fun _ =&gt; 0,
+    key := key, now := 0, balance := balance, paid := 0, executed := false }</pre></details><details><summary>MetaMUI.Voting.instDecidableEqChoice · Statements/Model.lean L24</summary><pre>  deriving DecidableEq, Repr</pre></details><details><summary>MetaMUI.Voting.passes · Statements/Model.lean L74</summary><pre>/-- The resolution rule applied to the stored tally. -/
+def passes (p : Params) (s : State) : Bool :=
+  p.rule (Omega p) (s.stored .yes) (s.stored .no) (s.stored .abstain)</pre></details><details><summary>MetaMUI.Voting.rebindEffect · Statements/Model.lean L87</summary><pre>/-- A key replacement writes the key map and nothing else. -/
+def rebindEffect (s : State) (d : DID) (k : Key) : State :=
+  { s with key := fun e =&gt; if e = d then k else s.key e }</pre></details><details><summary>MetaMUI.Voting.tallyOf · Statements/Model.lean L32</summary><pre>/-- The tally of choice `c` recomputed from the effective ballots over the roll. -/
+def tallyOf (w : DID → Nat) (b : DID → Option Choice) (c : Choice) : List DID → Nat
+  | [] =&gt; 0
+  | d :: ds =&gt; contrib (w d) (b d) c + tallyOf w b c ds</pre></details><details><summary>MetaMUI.Voting.total · Statements/Model.lean L37</summary><pre>/-- Total eligible weight Ω. -/
+def total (w : DID → Nat) : List DID → Nat
+  | [] =&gt; 0
+  | d :: ds =&gt; w d + total w ds</pre></details><details><summary>MetaMUI.Voting.upd · Statements/Model.lean L42</summary><pre>/-- Replace the effective ballot of `d`. -/
+def upd (b : DID → Option Choice) (d : DID) (x : Option Choice) : DID → Option Choice :=
+  fun e =&gt; if e = d then x else b e</pre></details></details><details><summary>Inspect the checked hypotheses example · MetaMUI.Voting.Witness.hyp_theorem1 · Examples/Hypotheses.lean L15</summary><p>Proves: <code>∃ p s d c, MetaMUI.Voting.Reachable p s ∧ s.ballot d = some c</code></p><pre>theorem hyp_theorem1 :
+    ∃ (p : Params) (s : State) (d : DID) (c : Choice), Reachable p s ∧ s.ballot d = some c :=
+  ⟨p, s6, 1, .yes, reach6, by decide⟩</pre></details><p><strong>Next action · Proof agent</strong><br>Prepare independent paper and Lean readings.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

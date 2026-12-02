@@ -1,0 +1,726 @@
+{
+  "declaration": "MetaMUI.Voting.theorem1",
+  "contract": "Contracts/Paper.lean",
+  "expected": "MetaMUI.Voting.Claims.Theorem1",
+  "toolchain": "leanprover/lean4:v4.22.0",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard Lean axioms (Quot.sound, propext)",
+  "external_packages": [],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.Voting"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/Paper.lean": "19df87ad69c4fe997a6f4868381fba4cdae22985354e68da55c70eaa7eb845b2",
+    "Examples/Hypotheses.lean": "b3bea2ba3001ca01076093cbe486d1b537788ab305fb1c2e3699bb51a82ca2b9",
+    "Examples/Witness.lean": "5f528de6a1bcd40a84fd33e7bd0269323cb5ba3b0e8ca3c504531f3a6e614024",
+    "Proofs/Certificate.lean": "37dfa6dc9f78d1883fb2b4fb20b83ee1aa0112b4f9233602840fb81a4fbadd52",
+    "Proofs/Lemmas.lean": "8f46dfac0fde0e848d163657004aa76ee9651093085c9957e683838c6b317fd9",
+    "Proofs/Voting.lean": "6c42f105d476e912975fec05509bf8be58a3ffdbbd41ca184c688d7f7a575d5e",
+    "Statements/Certificate.lean": "62d28f069d63151513ab0f0917ea47ea49310a031701dcc51c15277f17897fa7",
+    "Statements/Claims.lean": "fb48efda6f93808adcb6d20aef379869f35d26dffc386afa75b205d4a097e39c",
+    "Statements/Model.lean": "1f5b76f02e051fd40f3d2752b82a6a0fa1768be7bc06f98975c036725f804a5d",
+    "lake-manifest.json": "e3b8db64f8def02bf3f48e1e582f94287b57b2f7d557c70ace72687397c67e6b",
+    "lakefile.toml": "9a19ccbea8d2cfeeb2d9e6ce2e0873556eb2816676c79b2effb5e98402b239b2",
+    "lean-toolchain": "8f6680f8389e8adee06cb2bd44372c6d60dce0e8301630b61a99a5642d1bd71b"
+  },
+  "checked_lean_loc": 371,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'MetaMUI.Voting.theorem1' depends on axioms: [propext, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "MetaMUI.Voting.Choice.ofNat_toCtorIdx",
+    "MetaMUI.Voting.Inv.closed_exec",
+    "MetaMUI.Voting.Inv.eligible",
+    "MetaMUI.Voting.Inv.exec_sound",
+    "MetaMUI.Voting.Inv.no_exec",
+    "MetaMUI.Voting.Inv.recompute",
+    "MetaMUI.Voting.Params.nodup",
+    "MetaMUI.Voting.contrib_le_tally",
+    "MetaMUI.Voting.contrib_sum_le",
+    "MetaMUI.Voting.inv_init",
+    "MetaMUI.Voting.inv_reachable",
+    "MetaMUI.Voting.inv_step",
+    "MetaMUI.Voting.open_not_executed",
+    "MetaMUI.Voting.tallyOf_none",
+    "MetaMUI.Voting.tally_sum_le_total",
+    "MetaMUI.Voting.tally_upd_in",
+    "MetaMUI.Voting.tally_upd_notin",
+    "MetaMUI.Voting.thm1_eligibility",
+    "MetaMUI.Voting.upd_other",
+    "MetaMUI.Voting.upd_same"
+  ],
+  "used_local_statements": [
+    "MetaMUI.Voting.CastEnabled",
+    "MetaMUI.Voting.CloseEnabled",
+    "MetaMUI.Voting.Reachable",
+    "MetaMUI.Voting.Step"
+  ],
+  "reachable_local_defs": 46,
+  "reachable_local_theorems": 20,
+  "statement": {
+    "expected": "MetaMUI.Voting.Claims.Theorem1",
+    "sha256": "6901d53375220c72515bc0532dc66cd20197de385ea5267b60c0f59d8a0bce37",
+    "constants": [
+      {
+        "name": "MetaMUI.Voting.CastEnabled",
+        "file": "Statements/Model.lean",
+        "lines": [
+          99,
+          101
+        ],
+        "sha256": "ed6f085cf6220c46210ad93654de3e43682a3ec18b927b4ac7c0fd4e5e3314bb",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 MetaMUI.Voting.State \u2192 MetaMUI.Voting.DID \u2192 Nat \u2192 MetaMUI.Voting.Key \u2192 Prop := fun p s d r k =>\n  And (Eq s.status MetaMUI.Voting.Status.opened)\n    (And (LT.lt s.now p.tEnd) (And (Membership.mem p.roll d) (And (Eq (s.key d) k) (LT.lt (s.rev d) r))))"
+      },
+      {
+        "name": "MetaMUI.Voting.Choice",
+        "file": "Statements/Model.lean",
+        "lines": [
+          22,
+          24
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42",
+        "noncomputable": false,
+        "pp_no_notation": "Type"
+      },
+      {
+        "name": "MetaMUI.Voting.Choice.abstain",
+        "file": "Statements/Model.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "e5416420b6b2ff2a10b7c8c4d4a88f4f9988afa166975a78e113e229cb9cb013",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Choice"
+      },
+      {
+        "name": "MetaMUI.Voting.Choice.casesOn",
+        "file": "Statements/Model.lean",
+        "lines": [
+          22,
+          24
+        ],
+        "sha256": "cc81431b8e9800fa0582ed8f9ba152c9bd3146363c743483c35bf7c821f1bbbb",
+        "noncomputable": false,
+        "pp_no_notation": "{motive : MetaMUI.Voting.Choice \u2192 Sort u} \u2192\n  (t : MetaMUI.Voting.Choice) \u2192\n    motive MetaMUI.Voting.Choice.yes \u2192 motive MetaMUI.Voting.Choice.no \u2192 motive MetaMUI.Voting.Choice.abstain \u2192 motive t := fun {motive} t yes no abstain => MetaMUI.Voting.Choice.rec yes no abstain t"
+      },
+      {
+        "name": "MetaMUI.Voting.Choice.no",
+        "file": "Statements/Model.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "e5416420b6b2ff2a10b7c8c4d4a88f4f9988afa166975a78e113e229cb9cb013",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Choice"
+      },
+      {
+        "name": "MetaMUI.Voting.Choice.rec",
+        "file": "Statements/Model.lean",
+        "lines": [
+          22,
+          24
+        ],
+        "sha256": "8172f37a93146aa32097acb7a1462740a9c27f3d338c5dd2bbd3eff90748c7ff",
+        "noncomputable": false,
+        "pp_no_notation": "{motive : MetaMUI.Voting.Choice \u2192 Sort u} \u2192\n  motive MetaMUI.Voting.Choice.yes \u2192\n    motive MetaMUI.Voting.Choice.no \u2192 motive MetaMUI.Voting.Choice.abstain \u2192 (t : MetaMUI.Voting.Choice) \u2192 motive t"
+      },
+      {
+        "name": "MetaMUI.Voting.Choice.toCtorIdx",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "a55605122a863f83121542296d35b372af4abba58c8771e4c2cbc814b9f27639",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Choice \u2192 Nat := fun x => MetaMUI.Voting.Choice.casesOn x 0 1 2"
+      },
+      {
+        "name": "MetaMUI.Voting.Choice.yes",
+        "file": "Statements/Model.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "e5416420b6b2ff2a10b7c8c4d4a88f4f9988afa166975a78e113e229cb9cb013",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Choice"
+      },
+      {
+        "name": "MetaMUI.Voting.Claims.Theorem1",
+        "file": "Statements/Claims.lean",
+        "lines": [
+          15,
+          22
+        ],
+        "sha256": "6bdd7f62894fae1cd258bcb80a222dd72fa3e49411a89906d0af4018b2eb024e",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (p : MetaMUI.Voting.Params) (s : MetaMUI.Voting.State),\n  MetaMUI.Voting.Reachable p s \u2192\n    And (\u2200 (d : MetaMUI.Voting.DID) (c : MetaMUI.Voting.Choice), Eq (s.ballot d) (some c) \u2192 Membership.mem p.roll d)\n      (LE.le\n        (HAdd.hAdd (HAdd.hAdd (s.stored MetaMUI.Voting.Choice.yes) (s.stored MetaMUI.Voting.Choice.no))\n          (s.stored MetaMUI.Voting.Choice.abstain))\n        (MetaMUI.Voting.Omega p))"
+      },
+      {
+        "name": "MetaMUI.Voting.CloseEnabled",
+        "file": "Statements/Model.lean",
+        "lines": [
+          103,
+          110
+        ],
+        "sha256": "e4f3cba5d6e5f2317447b1a0835e42d5cbc00cc2ecabc08e0aa50157c249237c",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 MetaMUI.Voting.State \u2192 Prop := fun p s =>\n  And (Eq s.status MetaMUI.Voting.Status.opened)\n    (And (LE.le p.tEnd s.now)\n      (And (\u2200 (c : MetaMUI.Voting.Choice), Eq (s.stored c) (MetaMUI.Voting.tallyOf p.w s.ballot c p.roll))\n        (Eq (MetaMUI.Voting.passes p s) true \u2192 LE.le p.amount s.balance)))"
+      },
+      {
+        "name": "MetaMUI.Voting.DID",
+        "file": "Statements/Model.lean",
+        "lines": [
+          19,
+          19
+        ],
+        "sha256": "26bcec7596069ba618e7b1ad374cb9a493bb3da29c8e8017c2cc251b765f9315",
+        "noncomputable": false,
+        "pp_no_notation": "Type := Nat"
+      },
+      {
+        "name": "MetaMUI.Voting.Key",
+        "file": "Statements/Model.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "26bcec7596069ba618e7b1ad374cb9a493bb3da29c8e8017c2cc251b765f9315",
+        "noncomputable": false,
+        "pp_no_notation": "Type := Nat"
+      },
+      {
+        "name": "MetaMUI.Voting.Omega",
+        "file": "Statements/Model.lean",
+        "lines": [
+          72,
+          72
+        ],
+        "sha256": "ed829b825f129737c302be744cd41f0d18de556dd5d102101e120fb6aaf3c955",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 Nat := fun p => MetaMUI.Voting.total p.w p.roll"
+      },
+      {
+        "name": "MetaMUI.Voting.Params",
+        "file": "Statements/Model.lean",
+        "lines": [
+          52,
+          59
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42",
+        "noncomputable": false,
+        "pp_no_notation": "Type"
+      },
+      {
+        "name": "MetaMUI.Voting.Params.amount",
+        "file": "Statements/Model.lean",
+        "lines": [
+          59,
+          59
+        ],
+        "sha256": "e8356e558ff6a8c2aba64c21332c6b9f634ea7f22598096dc9286acbefb496b0",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 Nat := fun self => self.6"
+      },
+      {
+        "name": "MetaMUI.Voting.Params.mk",
+        "file": "Statements/Model.lean",
+        "lines": [
+          53,
+          53
+        ],
+        "sha256": "7916653a3c439077aff219265d449fcb357dd1cc855baae38de9fb245244c739",
+        "noncomputable": false,
+        "pp_no_notation": "(roll : List MetaMUI.Voting.DID) \u2192\n  roll.Nodup \u2192 (MetaMUI.Voting.DID \u2192 Nat) \u2192 Nat \u2192 (Nat \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Bool) \u2192 Nat \u2192 MetaMUI.Voting.Params"
+      },
+      {
+        "name": "MetaMUI.Voting.Params.roll",
+        "file": "Statements/Model.lean",
+        "lines": [
+          54,
+          54
+        ],
+        "sha256": "5a36b8e46ee2094573c0bdc22ef59603bbb84f61c2559c2072bed4ddb32be759",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 List MetaMUI.Voting.DID := fun self => self.1"
+      },
+      {
+        "name": "MetaMUI.Voting.Params.rule",
+        "file": "Statements/Model.lean",
+        "lines": [
+          58,
+          58
+        ],
+        "sha256": "1b77316b8e738f8931ef575f9c80398864ef6315d74f2328f5466904bdefaafc",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Bool := fun self => self.5"
+      },
+      {
+        "name": "MetaMUI.Voting.Params.tEnd",
+        "file": "Statements/Model.lean",
+        "lines": [
+          57,
+          57
+        ],
+        "sha256": "354b9d64fce82cb54b14f79c4ffc6965bb123a971e7f0ca6a66c577c5f979c5c",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 Nat := fun self => self.4"
+      },
+      {
+        "name": "MetaMUI.Voting.Params.w",
+        "file": "Statements/Model.lean",
+        "lines": [
+          56,
+          56
+        ],
+        "sha256": "9557d4789beec87d9d8da7adea6312f611cf460fef75efdc766ef644b50953a2",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 MetaMUI.Voting.DID \u2192 Nat := fun self => self.3"
+      },
+      {
+        "name": "MetaMUI.Voting.Reachable",
+        "file": "Statements/Model.lean",
+        "lines": [
+          129,
+          131
+        ],
+        "sha256": "19d78ca19dfd504d13be98d56accb4c839a8167b70e7b12f03c3dc36da990433",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 MetaMUI.Voting.State \u2192 Prop"
+      },
+      {
+        "name": "MetaMUI.Voting.Reachable.init",
+        "file": "Statements/Model.lean",
+        "lines": [
+          130,
+          130
+        ],
+        "sha256": "312c2bb4b75c2a3845c0b35f867339d52d8f37ea3dc95357914850bbdbcca4db",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {p : MetaMUI.Voting.Params} (key : MetaMUI.Voting.DID \u2192 MetaMUI.Voting.Key) (balance : Nat),\n  MetaMUI.Voting.Reachable p (MetaMUI.Voting.init key balance)"
+      },
+      {
+        "name": "MetaMUI.Voting.Reachable.step",
+        "file": "Statements/Model.lean",
+        "lines": [
+          131,
+          131
+        ],
+        "sha256": "3c00f0e62ae7a1a0d17d7e2ac2cf2f57960e1210a818c9df3b934e8b5f0b6dc9",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {p : MetaMUI.Voting.Params} {s s' : MetaMUI.Voting.State},\n  MetaMUI.Voting.Reachable p s \u2192 MetaMUI.Voting.Step p s s' \u2192 MetaMUI.Voting.Reachable p s'"
+      },
+      {
+        "name": "MetaMUI.Voting.State",
+        "file": "Statements/Model.lean",
+        "lines": [
+          61,
+          70
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42",
+        "noncomputable": false,
+        "pp_no_notation": "Type"
+      },
+      {
+        "name": "MetaMUI.Voting.State.balance",
+        "file": "Statements/Model.lean",
+        "lines": [
+          68,
+          68
+        ],
+        "sha256": "af5b0d9d059a04f71ca62f8b54d54ea4edf432a0046b6bba29f38b88aa514689",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.State \u2192 Nat := fun self => self.7"
+      },
+      {
+        "name": "MetaMUI.Voting.State.ballot",
+        "file": "Statements/Model.lean",
+        "lines": [
+          63,
+          63
+        ],
+        "sha256": "9798fb3e2a3fce84ed77d40d940fe589e31cddc0a8d4a0c8b094b90b0812dd81",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.State \u2192 MetaMUI.Voting.DID \u2192 Option MetaMUI.Voting.Choice := fun self => self.2"
+      },
+      {
+        "name": "MetaMUI.Voting.State.executed",
+        "file": "Statements/Model.lean",
+        "lines": [
+          70,
+          70
+        ],
+        "sha256": "31b4306def8df051df10864211a64c58da41b746eedb0e2fa400cf99d91dea8c",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.State \u2192 Bool := fun self => self.9"
+      },
+      {
+        "name": "MetaMUI.Voting.State.key",
+        "file": "Statements/Model.lean",
+        "lines": [
+          66,
+          66
+        ],
+        "sha256": "2961eda488fdaf6ed7093fb01567437aa0968abce612918423b070f7b1969351",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.State \u2192 MetaMUI.Voting.DID \u2192 MetaMUI.Voting.Key := fun self => self.5"
+      },
+      {
+        "name": "MetaMUI.Voting.State.mk",
+        "file": "Statements/Model.lean",
+        "lines": [
+          61,
+          61
+        ],
+        "sha256": "fb9a5e58bfaadb472fe3ce58b5d33b21bf5e342e27205fdd5d8cbc8c3054db66",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Status \u2192\n  (MetaMUI.Voting.DID \u2192 Option MetaMUI.Voting.Choice) \u2192\n    (MetaMUI.Voting.DID \u2192 Nat) \u2192\n      (MetaMUI.Voting.Choice \u2192 Nat) \u2192\n        (MetaMUI.Voting.DID \u2192 MetaMUI.Voting.Key) \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Bool \u2192 MetaMUI.Voting.State"
+      },
+      {
+        "name": "MetaMUI.Voting.State.now",
+        "file": "Statements/Model.lean",
+        "lines": [
+          67,
+          67
+        ],
+        "sha256": "f05c28e4d980161ba887c3ce1bfe6b943466593d91bd9d2d681d2073fd536494",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.State \u2192 Nat := fun self => self.6"
+      },
+      {
+        "name": "MetaMUI.Voting.State.paid",
+        "file": "Statements/Model.lean",
+        "lines": [
+          69,
+          69
+        ],
+        "sha256": "936c293f70f6b4004b53bf6bf984ff07430e0324e85ff07f0f8abf7dae471e6a",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.State \u2192 Nat := fun self => self.8"
+      },
+      {
+        "name": "MetaMUI.Voting.State.rev",
+        "file": "Statements/Model.lean",
+        "lines": [
+          64,
+          64
+        ],
+        "sha256": "b3c87a1e849142fc90d9000fe7ee5851a8bf032ce260fc660f97b810f68ebfde",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.State \u2192 MetaMUI.Voting.DID \u2192 Nat := fun self => self.3"
+      },
+      {
+        "name": "MetaMUI.Voting.State.status",
+        "file": "Statements/Model.lean",
+        "lines": [
+          62,
+          62
+        ],
+        "sha256": "7268145a2492ac6653177d7bdce6ea55c46d3063b0902dc33c60c20f9612d12f",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.State \u2192 MetaMUI.Voting.Status := fun self => self.1"
+      },
+      {
+        "name": "MetaMUI.Voting.State.stored",
+        "file": "Statements/Model.lean",
+        "lines": [
+          65,
+          65
+        ],
+        "sha256": "7a1d0aef8d12bee8f238668f3b694f01fa33eb9893ee5a71a47e124f2ab87371",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.State \u2192 MetaMUI.Voting.Choice \u2192 Nat := fun self => self.4"
+      },
+      {
+        "name": "MetaMUI.Voting.Status",
+        "file": "Statements/Model.lean",
+        "lines": [
+          48,
+          50
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42",
+        "noncomputable": false,
+        "pp_no_notation": "Type"
+      },
+      {
+        "name": "MetaMUI.Voting.Status.closed",
+        "file": "Statements/Model.lean",
+        "lines": [
+          49,
+          49
+        ],
+        "sha256": "4841ffef2875c6415c2f44995baa08dc90d8a2e1c18fecf4ea3101bd8a4a8e6f",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Status"
+      },
+      {
+        "name": "MetaMUI.Voting.Status.opened",
+        "file": "Statements/Model.lean",
+        "lines": [
+          49,
+          49
+        ],
+        "sha256": "4841ffef2875c6415c2f44995baa08dc90d8a2e1c18fecf4ea3101bd8a4a8e6f",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Status"
+      },
+      {
+        "name": "MetaMUI.Voting.Step",
+        "file": "Statements/Model.lean",
+        "lines": [
+          112,
+          123
+        ],
+        "sha256": "3a68219465dad2807fa8412ccd3cda3015bff48b0dd8901cae0487b0f8a8254b",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 MetaMUI.Voting.State \u2192 MetaMUI.Voting.State \u2192 Prop"
+      },
+      {
+        "name": "MetaMUI.Voting.Step.cast",
+        "file": "Statements/Model.lean",
+        "lines": [
+          114,
+          115
+        ],
+        "sha256": "27a19fd3c1edc38e866a0963f1113c1cc1aaa2fdf596837e40c4603c55fa0e0a",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {p : MetaMUI.Voting.Params} (s : MetaMUI.Voting.State) (d : MetaMUI.Voting.DID) (c : MetaMUI.Voting.Choice) (r : Nat)\n  (k : MetaMUI.Voting.Key),\n  MetaMUI.Voting.CastEnabled p s d r k \u2192 MetaMUI.Voting.Step p s (MetaMUI.Voting.castEffect p s d c r)"
+      },
+      {
+        "name": "MetaMUI.Voting.Step.close",
+        "file": "Statements/Model.lean",
+        "lines": [
+          122,
+          123
+        ],
+        "sha256": "600ec2eb63b8e85c45526f6aaf21fb47a69f42b36cc032ffeaf29817f29396ea",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {p : MetaMUI.Voting.Params} (s : MetaMUI.Voting.State),\n  MetaMUI.Voting.CloseEnabled p s \u2192 MetaMUI.Voting.Step p s (MetaMUI.Voting.closeEffect p s)"
+      },
+      {
+        "name": "MetaMUI.Voting.Step.deposit",
+        "file": "Statements/Model.lean",
+        "lines": [
+          120,
+          121
+        ],
+        "sha256": "347ba4ceeab593b276937a7246c78ffa279e909f88ab111eb2d4abc0284d38cf",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {p : MetaMUI.Voting.Params} (s : MetaMUI.Voting.State) (n : Nat),\n  MetaMUI.Voting.Step p s\n    { status := s.status, ballot := s.ballot, rev := s.rev, stored := s.stored, key := s.key, now := s.now,\n      balance := HAdd.hAdd s.balance n, paid := s.paid, executed := s.executed }"
+      },
+      {
+        "name": "MetaMUI.Voting.Step.rebind",
+        "file": "Statements/Model.lean",
+        "lines": [
+          116,
+          117
+        ],
+        "sha256": "b1fce3a437623bc3fd7a80c7d1a5035ec7a940ea33d467dd386aeb3d0ab46fe9",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {p : MetaMUI.Voting.Params} (s : MetaMUI.Voting.State) (d : MetaMUI.Voting.DID) (k : MetaMUI.Voting.Key),\n  MetaMUI.Voting.Step p s (MetaMUI.Voting.rebindEffect s d k)"
+      },
+      {
+        "name": "MetaMUI.Voting.Step.tick",
+        "file": "Statements/Model.lean",
+        "lines": [
+          118,
+          119
+        ],
+        "sha256": "c528d3f3a8c98ba777784e7801946e4bee850f7486499ef8680ad07fceff535a",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {p : MetaMUI.Voting.Params} (s : MetaMUI.Voting.State) (t : Nat),\n  LE.le s.now t \u2192\n    MetaMUI.Voting.Step p s\n      { status := s.status, ballot := s.ballot, rev := s.rev, stored := s.stored, key := s.key, now := t,\n        balance := s.balance, paid := s.paid, executed := s.executed }"
+      },
+      {
+        "name": "MetaMUI.Voting.castEffect",
+        "file": "Statements/Model.lean",
+        "lines": [
+          78,
+          85
+        ],
+        "sha256": "8a85a0dde70068f138a69ab57782e5660b3dfb5b2d988dff3e2ddf0b9c3049c5",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 MetaMUI.Voting.State \u2192 MetaMUI.Voting.DID \u2192 MetaMUI.Voting.Choice \u2192 Nat \u2192 MetaMUI.Voting.State := fun p s d c r =>\n  { status := s.status, ballot := MetaMUI.Voting.upd s.ballot d (some c), rev := fun e => ite (Eq e d) r (s.rev e),\n    stored := fun c' =>\n      HAdd.hAdd (HSub.hSub (s.stored c') (MetaMUI.Voting.contrib (p.w d) (s.ballot d) c'))\n        (MetaMUI.Voting.contrib (p.w d) (some c) c'),\n    key := s.key, now := s.now, balance := s.balance, paid := s.paid, executed := s.executed }"
+      },
+      {
+        "name": "MetaMUI.Voting.closeEffect",
+        "file": "Statements/Model.lean",
+        "lines": [
+          95,
+          97
+        ],
+        "sha256": "d1dc6cc2fcd456cdca04721ce874bf68786b8ae5f63ff79b854a6564d4d556e1",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 MetaMUI.Voting.State \u2192 MetaMUI.Voting.State := fun p s =>\n  ite (Eq (MetaMUI.Voting.passes p s) true) (MetaMUI.Voting.execState p s)\n    { status := MetaMUI.Voting.Status.closed, ballot := s.ballot, rev := s.rev, stored := s.stored, key := s.key,\n      now := s.now, balance := s.balance, paid := s.paid, executed := s.executed }"
+      },
+      {
+        "name": "MetaMUI.Voting.contrib",
+        "file": "Statements/Model.lean",
+        "lines": [
+          28,
+          30
+        ],
+        "sha256": "3b9a5f080b9d21a78e23e23cab37aa4656f0b321b0697754782aa2f969611e31",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Option MetaMUI.Voting.Choice \u2192 MetaMUI.Voting.Choice \u2192 Nat := fun w b c => ite (Eq b (some c)) w 0"
+      },
+      {
+        "name": "MetaMUI.Voting.execState",
+        "file": "Statements/Model.lean",
+        "lines": [
+          91,
+          93
+        ],
+        "sha256": "167d36a29ba2d17eeca3fa93c30dff32cb46793d8ff55384f16b304663993c79",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 MetaMUI.Voting.State \u2192 MetaMUI.Voting.State := fun p s =>\n  { status := MetaMUI.Voting.Status.closed, ballot := s.ballot, rev := s.rev, stored := s.stored, key := s.key,\n    now := s.now, balance := HSub.hSub s.balance p.amount, paid := p.amount, executed := true }"
+      },
+      {
+        "name": "MetaMUI.Voting.init",
+        "file": "Statements/Model.lean",
+        "lines": [
+          125,
+          127
+        ],
+        "sha256": "680215783789f960bf4ef12c40f1b1a9762d0804a6a341cd99a0daf6a38ea797",
+        "noncomputable": false,
+        "pp_no_notation": "(MetaMUI.Voting.DID \u2192 MetaMUI.Voting.Key) \u2192 Nat \u2192 MetaMUI.Voting.State := fun key balance =>\n  { status := MetaMUI.Voting.Status.opened, ballot := fun x => none, rev := fun x => 0, stored := fun x => 0,\n    key := key, now := 0, balance := balance, paid := 0, executed := false }"
+      },
+      {
+        "name": "MetaMUI.Voting.instDecidableEqChoice",
+        "file": "Statements/Model.lean",
+        "lines": [
+          24,
+          24
+        ],
+        "sha256": "63ee94a20badfd139f523865435c3668c48da5f529e724353a8384760538c84a",
+        "noncomputable": false,
+        "pp_no_notation": "DecidableEq MetaMUI.Voting.Choice := fun x y => dite (Eq x.toCtorIdx y.toCtorIdx) (fun h => isTrue \u22ef) fun h => isFalse \u22ef"
+      },
+      {
+        "name": "MetaMUI.Voting.instDecidableEqChoice._proof_1",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "8696205cee5c1c0f4a35b71512f5d0de05a24f730ac112702ada64e781ffdea7",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 (x y : MetaMUI.Voting.Choice), Eq x.toCtorIdx y.toCtorIdx \u2192 Eq x y"
+      },
+      {
+        "name": "MetaMUI.Voting.instDecidableEqChoice._proof_2",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "52c4f22a312a2a4d91fd843cb3890472bc2c7b4dbebc1317fdbb115dd4865546",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 (x y : MetaMUI.Voting.Choice), Not (Eq x.toCtorIdx y.toCtorIdx) \u2192 Eq x y \u2192 False"
+      },
+      {
+        "name": "MetaMUI.Voting.passes",
+        "file": "Statements/Model.lean",
+        "lines": [
+          74,
+          76
+        ],
+        "sha256": "b14e520de13adcd7ae2bef7d90d74712c1ec1fbf451b2ea4be144685a3a3577b",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.Params \u2192 MetaMUI.Voting.State \u2192 Bool := fun p s =>\n  p.rule (MetaMUI.Voting.Omega p) (s.stored MetaMUI.Voting.Choice.yes) (s.stored MetaMUI.Voting.Choice.no)\n    (s.stored MetaMUI.Voting.Choice.abstain)"
+      },
+      {
+        "name": "MetaMUI.Voting.rebindEffect",
+        "file": "Statements/Model.lean",
+        "lines": [
+          87,
+          89
+        ],
+        "sha256": "81d3bfc0d2595231d5c8b13f6e9aca19e1ecfb9c1c42833bab00ef92e28e7c05",
+        "noncomputable": false,
+        "pp_no_notation": "MetaMUI.Voting.State \u2192 MetaMUI.Voting.DID \u2192 MetaMUI.Voting.Key \u2192 MetaMUI.Voting.State := fun s d k =>\n  { status := s.status, ballot := s.ballot, rev := s.rev, stored := s.stored, key := fun e => ite (Eq e d) k (s.key e),\n    now := s.now, balance := s.balance, paid := s.paid, executed := s.executed }"
+      },
+      {
+        "name": "MetaMUI.Voting.tallyOf",
+        "file": "Statements/Model.lean",
+        "lines": [
+          32,
+          35
+        ],
+        "sha256": "f8ea4d2439e0fb2309c300729aee018950cedeb007d6d12d29930d791e5a7941",
+        "noncomputable": false,
+        "pp_no_notation": "(MetaMUI.Voting.DID \u2192 Nat) \u2192\n  (MetaMUI.Voting.DID \u2192 Option MetaMUI.Voting.Choice) \u2192 MetaMUI.Voting.Choice \u2192 List MetaMUI.Voting.DID \u2192 Nat := fun w b c x =>\n  List.brecOn x fun x f =>\n    MetaMUI.Voting.tallyOf.match_1 (fun x => List.below x \u2192 Nat) x (fun a x => 0)\n      (fun d ds x => HAdd.hAdd (MetaMUI.Voting.contrib (w d) (b d) c) x.1) f"
+      },
+      {
+        "name": "MetaMUI.Voting.tallyOf.match_1",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "c1e39d2d6c505f4ca757fb119efdc4dba09589714e708b4b88c70192dc309827",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : List MetaMUI.Voting.DID \u2192 Sort u_1) \u2192\n  (x : List MetaMUI.Voting.DID) \u2192\n    (Unit \u2192 motive List.nil) \u2192\n      ((d : MetaMUI.Voting.DID) \u2192 (ds : List MetaMUI.Voting.DID) \u2192 motive (List.cons d ds)) \u2192 motive x := fun motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail"
+      },
+      {
+        "name": "MetaMUI.Voting.total",
+        "file": "Statements/Model.lean",
+        "lines": [
+          37,
+          40
+        ],
+        "sha256": "e613ac675d957695c07174f096f36e5c134038a614723e997efcc143445bf2e8",
+        "noncomputable": false,
+        "pp_no_notation": "(MetaMUI.Voting.DID \u2192 Nat) \u2192 List MetaMUI.Voting.DID \u2192 Nat := fun w x =>\n  List.brecOn x fun x f =>\n    MetaMUI.Voting.tallyOf.match_1 (fun x => List.below x \u2192 Nat) x (fun a x => 0) (fun d ds x => HAdd.hAdd (w d) x.1) f"
+      },
+      {
+        "name": "MetaMUI.Voting.upd",
+        "file": "Statements/Model.lean",
+        "lines": [
+          42,
+          44
+        ],
+        "sha256": "204d94b5fb37233e7358b00f3c54660fbbf411b11200518dc8d0f4dfcab152fe",
+        "noncomputable": false,
+        "pp_no_notation": "(MetaMUI.Voting.DID \u2192 Option MetaMUI.Voting.Choice) \u2192\n  MetaMUI.Voting.DID \u2192 Option MetaMUI.Voting.Choice \u2192 MetaMUI.Voting.DID \u2192 Option MetaMUI.Voting.Choice := fun b d x e => ite (Eq e d) x (b e)"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "MetaMUI.Voting.castEffect",
+      "file": "Statements/Model.lean",
+      "lines": [
+        78,
+        85
+      ],
+      "construct": "HSub.hSub",
+      "type": "Nat"
+    },
+    {
+      "constant": "MetaMUI.Voting.execState",
+      "file": "Statements/Model.lean",
+      "lines": [
+        91,
+        93
+      ],
+      "construct": "HSub.hSub",
+      "type": "Nat"
+    }
+  ],
+  "hypotheses": {
+    "declaration": "MetaMUI.Voting.Witness.hyp_theorem1",
+    "proposition": "\u2203 p s d c, MetaMUI.Voting.Reachable p s \u2227 s.ballot d = some c",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "file": "Examples/Hypotheses.lean",
+    "lines": [
+      15,
+      17
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "claims": {
+    "thm:eligibility": {
+      "reference": "Theorem 1",
+      "page": 1,
+      "summary": "Every ballot that counts belongs to a holder on the record-date roll, and the three totals (for, against, abstaining) together never exceed the eligible weight $\\Omega$.",
+      "sketch": "The only transition that records a ballot is the cast, whose guard requires the holder to be on the roll, so roll membership is an invariant of reachable states. The ballots are a function of the DID, so a holder has one effective ballot. By Theorem 2 the stored totals equal the totals recomputed over the roll, and each holder's weight is counted under at most one choice, which bounds their sum by $\\Omega$.",
+      "basis": "aligned"
+    },
+    "cor:rebind": {
+      "reference": "Corollary 1",
+      "page": 1,
+      "summary": "Replacing a holder's key changes no ballot, no tally, no status and no execution flag. The weights are fixed parameters of the agenda.",
+      "sketch": "The key replacement writes only the key map. Every other field of the state is unchanged by definition, and the weights are parameters that no transition writes.",
+      "basis": "aligned"
+    },
+    "thm:recompute": {
+      "reference": "Theorem 2",
+      "page": 1,
+      "summary": "In every reachable state the tally that the ledger stores equals the tally recomputed from the effective ballots over the roll.",
+      "sketch": "The equality holds initially, when there are no ballots. A cast removes the holder's previous contribution and adds the new one; because the roll has no duplicates the recomputed tally changes by exactly the same amounts, and the previous contribution never exceeds the stored tally. The other transitions do not touch ballots or tallies. The close also requires the equality as a guard.",
+      "basis": "aligned"
+    },
+    "prop:correction": {
+      "reference": "Proposition 1",
+      "page": 1,
+      "summary": "After an accepted ballot the holder's effective choice is the new one, whatever was recorded before, and a ballot whose revision does not exceed the recorded one is not accepted.",
+      "sketch": "An accepted ballot overwrites the holder's entry in the ballot map. The guard of the cast requires a revision strictly above the recorded one, so a stale revision is never enabled.",
+      "basis": "aligned"
+    },
+    "thm:execution": {
+      "reference": "Theorem 3",
+      "page": 1,
+      "summary": "A close is enabled only when the stored tally equals the recomputed one and, if the rule holds, the balance covers the payment. Such a close executes the action exactly when the rule holds, with an exact debit. Nothing else can execute the action, nothing changes after the close, and a deposit always makes a pending close possible.",
+      "sketch": "Under the invariant an open agenda has executed nothing and paid nothing. When the rule holds the close sets the flag, records the amount and debits the balance in one transition; otherwise it changes the status only. The balance guard makes the debit exact. No other transition writes the flag or the amount paid, and every transition that could change them requires an open agenda. A deposit of the fixed amount satisfies the balance guard.",
+      "basis": "aligned"
+    },
+    "prop:residual": {
+      "reference": "Proposition 2",
+      "page": 1,
+      "summary": "Given the ledger assumptions and the certificate hypotheses, no additional meeting operator is needed to authenticate the recording, the tally, the closed status or the certified rows.",
+      "sketch": "The paper argues from Theorems 1 and 2 (the named tally), Theorem 3 (the modelled action) and Theorem 4 (the binding of the certified rows to finalised state), and names the trust that remains with the validators, proof verification and the reader's anchor. The argument is informal.",
+      "basis": "paper"
+    },
+    "thm:certificate": {
+      "reference": "Theorem 4",
+      "page": 1,
+      "summary": "If the reader's check accepts a certificate, and quorum signatures imply finality and inclusion proofs bind rows to a state root, then a finalised state of the reader's own chain holds this agenda as closed with exactly this tally, bound to the reader's chain instance and internally consistent.",
+      "sketch": "The check is a conjunction of Boolean tests. Unfolding it yields the chain comparison, the quorum signature, the two inclusion proofs, the closed flag, the commitment equality and the arithmetic conditions. The soundness hypotheses turn the signature and the proofs into facts about the finalised state.",
+      "basis": "aligned"
+    },
+    "cor:agreement": {
+      "reference": "Corollary 2",
+      "page": 2,
+      "summary": "Two certificates accepted against the same signed commitment and agenda key carry the same agenda row and the same tally row.",
+      "sketch": "The inclusion proofs of each accepted certificate place its rows in the state under the same root and key. The state holds one row per key, so the rows coincide.",
+      "basis": "aligned"
+    },
+    "prop:full": {
+      "reference": "Proposition 3",
+      "page": 2,
+      "summary": "With authenticated historical key bindings and snapshot entries, a reader can verify the supplied ballots and recompute their tally.",
+      "sketch": "A full certificate would carry every effective ballot, the snapshot entries and the key-binding proofs, so that a reader could check each signature and weight and add the ballots up. The paper specifies it and does not implement it.",
+      "basis": "paper"
+    }
+  },
+  "dependencies": []
+}

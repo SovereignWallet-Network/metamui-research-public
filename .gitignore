@@ -2,3 +2,5 @@
 *.olean
 axioms.out
 .DS_Store
+.proof-atlas-activity/
+.proof-atlas-tools/
