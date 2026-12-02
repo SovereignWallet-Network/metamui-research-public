@@ -1,9 +1,12 @@
 name = "metamui-voting"
-version = "0.1.0"
-defaultTargets = ["MetaMUIVoting", "MetaMUIVotingWitness"]
+version = "0.2.0"
+defaultTargets = ["Statements", "Proofs", "Examples"]
 
 [[lean_lib]]
-name = "MetaMUIVoting"
+name = "Statements"
 
 [[lean_lib]]
-name = "MetaMUIVotingWitness"
+name = "Proofs"
+
+[[lean_lib]]
+name = "Examples"

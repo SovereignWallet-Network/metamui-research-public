@@ -1,18 +1,19 @@
 /-
   MetaMUI Voting — concrete instances (Lean 4.22.0, core library only).
 
-  The theorems of `MetaMUIVoting.lean` are stated under hypotheses: a reachable state, an executed
-  action, an accepted certificate, sound signatures and inclusion proofs. This file exhibits one
-  concrete instance of each, so that none of those theorems is true only because its hypotheses
-  can never hold together. Nothing here is used by the proofs in `MetaMUIVoting.lean`.
+  The results in `Statements/Claims.lean` are stated under hypotheses: a reachable state, an
+  enabled close, an executed action, an accepted certificate, sound signatures and inclusion
+  proofs. This file exhibits concrete instances of each, so that none of those results is true
+  only because its hypotheses can never hold together. It imports definitions only and no proof.
 -/
-import MetaMUIVoting
+import Statements.Model
+import Statements.Certificate
 
 namespace MetaMUI.Voting.Witness
 
 open MetaMUI.Voting
 
-/-! ## 1. A vote that passes and one that is defeated -/
+/-! ## 1. A vote that passes, one that is defeated, and one that waits for funds -/
 
 /-- Three holders with weights 50, 30 and 20, so Ω = 100. The vote ends at time 10, the rule is
     "more weight for than against", and the bound action is a payment of 7. -/
@@ -33,7 +34,7 @@ def s2 : State := castEffect p s1 2 .no 1
 /-- Holder 2 revises its ballot to for (revision 2). -/
 def s3 : State := castEffect p s2 2 .yes 2
 /-- Holder 1 replaces its key. -/
-def s4 : State := { s3 with key := fun e => if e = 1 then 9 else s3.key e }
+def s4 : State := rebindEffect s3 1 9
 /-- Time reaches the end of the vote. -/
 def s5 : State := { s4 with now := 10 }
 /-- Anyone closes the agenda. -/
@@ -42,28 +43,35 @@ def s6 : State := closeEffect p s5
 theorem reach0 : Reachable p s0 := Reachable.init _ _
 
 theorem reach1 : Reachable p s1 :=
-  Reachable.step reach0 (Step.cast s0 1 .yes 1 0 rfl (by decide) (by decide) rfl (by decide))
+  Reachable.step reach0 (Step.cast s0 1 .yes 1 0 ⟨rfl, by decide, by decide, rfl, by decide⟩)
 
 theorem reach2 : Reachable p s2 :=
-  Reachable.step reach1 (Step.cast s1 2 .no 1 0 rfl (by decide) (by decide) rfl (by decide))
+  Reachable.step reach1 (Step.cast s1 2 .no 1 0 ⟨rfl, by decide, by decide, rfl, by decide⟩)
 
 theorem reach3 : Reachable p s3 :=
-  Reachable.step reach2 (Step.cast s2 2 .yes 2 0 rfl (by decide) (by decide) rfl (by decide))
+  Reachable.step reach2 (Step.cast s2 2 .yes 2 0 ⟨rfl, by decide, by decide, rfl, by decide⟩)
 
 theorem reach4 : Reachable p s4 := Reachable.step reach3 (Step.rebind s3 1 9)
 
 theorem reach5 : Reachable p s5 := Reachable.step reach4 (Step.tick s4 10 (by decide))
 
-theorem reach6 : Reachable p s6 :=
-  Reachable.step reach5 (Step.close s5 rfl (by decide) (fun c => thm2_recompute p reach5 c))
+/-- The close is enabled: the stored tally equals the recomputed one and the balance of 100
+    covers the payment of 7. -/
+theorem close5 : CloseEnabled p s5 :=
+  ⟨rfl, by decide, by intro c; cases c <;> decide, fun _ => by decide⟩
+
+theorem reach6 : Reachable p s6 := Reachable.step reach5 (Step.close s5 close5)
 
 /-- **Witness for Theorems 1–3 and Proposition 1.** A reachable state exists, after a revised
-    ballot and a key replacement, in which the agenda is closed, the action was executed and the
-    fixed amount was paid; the tally is 80 for, 0 against, 0 abstaining out of Ω = 100. -/
+    ballot and a key replacement, in which the agenda is closed, the action was executed, the
+    fixed amount was paid and the balance fell from 100 to 93; the tally is 80 for, 0 against,
+    0 abstaining out of Ω = 100. -/
 theorem witness_passing_close :
     ∃ s, Reachable p s ∧ s.status = .closed ∧ s.executed = true ∧ s.paid = p.amount ∧
-      s.stored .yes = 80 ∧ s.stored .no = 0 ∧ s.stored .abstain = 0 ∧ Omega p = 100 :=
-  ⟨s6, reach6, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+      s.balance = 93 ∧ s.stored .yes = 80 ∧ s.stored .no = 0 ∧ s.stored .abstain = 0 ∧
+      Omega p = 100 :=
+  ⟨s6, reach6, by decide, by decide, by decide, by decide, by decide, by decide, by decide,
+    by decide⟩
 
 /-- A second run of the same agenda: holder 1 votes against (revision 1). -/
 def t1 : State := castEffect p s0 1 .no 1
@@ -78,19 +86,62 @@ theorem reachT3 : Reachable p t3 :=
   Reachable.step
     (Reachable.step
       (Reachable.step reach0
-        (Step.cast s0 1 .no 1 0 rfl (by decide) (by decide) rfl (by decide)))
-      (Step.cast t1 2 .yes 1 0 rfl (by decide) (by decide) rfl (by decide)))
+        (Step.cast s0 1 .no 1 0 ⟨rfl, by decide, by decide, rfl, by decide⟩))
+      (Step.cast t1 2 .yes 1 0 ⟨rfl, by decide, by decide, rfl, by decide⟩))
     (Step.tick t2 10 (by decide))
 
-theorem reachT4 : Reachable p t4 :=
-  Reachable.step reachT3 (Step.close t3 rfl (by decide) (fun c => thm2_recompute p reachT3 c))
+theorem closeT3 : CloseEnabled p t3 :=
+  ⟨rfl, by decide, by intro c; cases c <;> decide, fun h => by revert h; decide⟩
+
+theorem reachT4 : Reachable p t4 := Reachable.step reachT3 (Step.close t3 closeT3)
 
 /-- **Witness for the defeated branch of Theorem 3.** A reachable closed state exists in which
-    the rule failed (30 for, 50 against), nothing was executed and nothing was paid. -/
+    the rule failed (30 for, 50 against), nothing was executed, nothing was paid and the balance
+    is unchanged. -/
 theorem witness_defeated_close :
     ∃ s, Reachable p s ∧ s.status = .closed ∧ s.executed = false ∧ s.paid = 0 ∧
-      s.stored .yes = 30 ∧ s.stored .no = 50 :=
-  ⟨t4, reachT4, by decide, by decide, by decide, by decide, by decide⟩
+      s.balance = 100 ∧ s.stored .yes = 30 ∧ s.stored .no = 50 :=
+  ⟨t4, reachT4, by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+/-- A third run with an organisation balance of 3, less than the payment of 7. -/
+def u0 : State := init (fun _ => 0) 3
+/-- Holder 1 votes for (revision 1). -/
+def u1 : State := castEffect p u0 1 .yes 1
+/-- Time reaches the end of the vote. The resolution passes, 50 to 0. -/
+def u2 : State := { u1 with now := 10 }
+/-- A deposit of 4 brings the balance to 7. -/
+def u3 : State := { u2 with balance := u2.balance + 4 }
+/-- Anyone closes the agenda. -/
+def u4 : State := closeEffect p u3
+
+theorem reachU2 : Reachable p u2 :=
+  Reachable.step
+    (Reachable.step (Reachable.init _ _)
+      (Step.cast u0 1 .yes 1 0 ⟨rfl, by decide, by decide, rfl, by decide⟩))
+    (Step.tick u1 10 (by decide))
+
+theorem reachU3 : Reachable p u3 := Reachable.step reachU2 (Step.deposit u2 4)
+
+theorem closeU3 : CloseEnabled p u3 :=
+  ⟨rfl, by decide, by intro c; cases c <;> decide, fun _ => by decide⟩
+
+theorem reachU4 : Reachable p u4 := Reachable.step reachU3 (Step.close u3 closeU3)
+
+/-- **Witness for the balance condition of Theorem 3.** A reachable open state exists, at the end
+    time and with a passing resolution, in which the close is not enabled because the balance
+    does not cover the payment; after a deposit the close is enabled and pays exactly the fixed
+    amount, leaving a balance of 0. -/
+theorem witness_close_waits_for_funds :
+    (Reachable p u2 ∧ u2.status = .opened ∧ p.tEnd ≤ u2.now ∧ passes p u2 = true ∧
+      ¬ CloseEnabled p u2) ∧
+    (Reachable p u4 ∧ u4.status = .closed ∧ u4.executed = true ∧ u4.paid = p.amount ∧
+      u4.balance = 0) := by
+  refine ⟨⟨reachU2, by decide, by decide, by decide, ?_⟩,
+    ⟨reachU4, by decide, by decide, by decide, by decide⟩⟩
+  intro h
+  have hle : p.amount ≤ u2.balance := h.2.2.2 (by decide)
+  revert hle
+  decide
 
 /-! ## 2. A certificate that the reader accepts -/
 
@@ -130,7 +181,7 @@ def cert : Cert Unit :=
 
 /-- **Witness for Theorem 4 and Corollary 2.** The three soundness hypotheses hold for this
     instance and the reader accepts the certificate, so the hypotheses of the certificate
-    theorems can hold together. -/
+    results can hold together. -/
 theorem witness_certificate_accepted :
     (∀ c h, quorumSigned c h = true → Finalized h) ∧
     (∀ r k v π, provesA r k v π = true → agendaAt r k = some v) ∧
@@ -144,16 +195,6 @@ theorem witness_certificate_accepted :
     simpa [provesA] using h
   · intro r k v π h
     simpa [provesT] using h
-
-/-- Applying Theorem 4 to the accepted certificate: the finalised state of the reader's chain
-    holds the closed agenda with the stated tally. -/
-theorem witness_certificate_conclusion :
-    Finalized cert.header ∧ agendaAt cert.header.root cert.key = some cert.agenda ∧
-      tallyAt cert.header.root cert.key = some cert.tally := by
-  obtain ⟨hs, ha, ht, hv⟩ := witness_certificate_accepted
-  have h := thm4_soundness Finalized quorumSigned agendaAt tallyAt provesA provesT commit
-    hs ha ht cfg cert hv
-  exact ⟨h.1, h.2.2.1, h.2.2.2.2.1⟩
 
 end Certificate
 

@@ -6,7 +6,7 @@ Public artifacts of research papers about MetaMUI, a DID-native ledger with post
 
 | Paper | Directory | What is here |
 |---|---|---|
-| S. Yun and B. Krishnamachari, *Identity-Bound Shareholder Voting with Portable Tally Certificates and a Model of Bound Execution* (manuscript, version 2.3, December 2026) | [`voting/`](voting/) | Lean 4 development for the paper's theorems: [`voting/lean/`](voting/lean/); audit report: [`voting/audit/`](voting/audit/) |
+| S. Yun and B. Krishnamachari, *Identity-Bound Shareholder Voting with Portable Tally Certificates and a Model of Bound Execution* (manuscript, version 2.4, December 2026) | [`voting/`](voting/) | Lean 4 development for the paper's theorems: [`voting/lean/`](voting/lean/); audit report: [`voting/audit/`](voting/audit/) |
 
 ## Checking the Lean proofs
 

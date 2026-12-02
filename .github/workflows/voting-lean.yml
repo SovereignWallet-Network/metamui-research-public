@@ -50,4 +50,4 @@ jobs:
             echo "::error::unexpected axiom or unexpected output"
             exit 1
           fi
-          test "$(wc -l < axioms.out)" -eq 19
+          test "$(wc -l < axioms.out)" -eq 28
