@@ -1,0 +1,4 @@
+.lake/
+*.olean
+axioms.out
+.DS_Store

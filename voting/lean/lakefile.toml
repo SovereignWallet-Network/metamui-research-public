@@ -1,0 +1,9 @@
+name = "metamui-voting"
+version = "0.1.0"
+defaultTargets = ["MetaMUIVoting", "MetaMUIVotingWitness"]
+
+[[lean_lib]]
+name = "MetaMUIVoting"
+
+[[lean_lib]]
+name = "MetaMUIVotingWitness"

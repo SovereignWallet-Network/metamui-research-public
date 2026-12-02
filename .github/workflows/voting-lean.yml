@@ -1,0 +1,53 @@
+name: Voting paper - Lean build and axiom check
+
+on:
+  push:
+    paths:
+      - "voting/lean/**"
+      - ".github/workflows/voting-lean.yml"
+  pull_request:
+    paths:
+      - "voting/lean/**"
+      - ".github/workflows/voting-lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: voting/lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan (the toolchain is pinned in voting/lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: lake build
+        run: lake build
+
+      - name: No sorry in the sources
+        run: |
+          if grep -rn --include='*.lean' -w -E 'sorry|admit' . --exclude-dir=.lake; then
+            echo "::error::sorry or admit found"
+            exit 1
+          fi
+
+      - name: Axiom check (#print axioms for every result the paper cites)
+        run: |
+          lake env lean scripts/CheckAxioms.lean > axioms.out
+          cat axioms.out
+          # Each line must report no axioms, or only propext and Quot.sound.
+          if grep -v -E "does not depend on any axioms|depends on axioms: \[(propext|Quot\.sound)(, (propext|Quot\.sound))*\]$" axioms.out | grep -q .; then
+            echo "::error::unexpected axiom or unexpected output"
+            exit 1
+          fi
+          test "$(wc -l < axioms.out)" -eq 19
