@@ -14,6 +14,8 @@ This directory holds the reports of [cLEANsheet](https://github.com/ANRGUSC/cLEA
 
 The static audit reads the sources and does not run `lake build`. A later commit that changes `voting/lean/` needs a new audit.
 
+The tool's public web application (version 2.9.0 on 2 December 2026) reports the same tier for commit `16ec29e`, which differs from the audited commit only by this directory: [open the audit](https://anrgusc.github.io/cLEANsheet/?repo=SovereignWallet-Network%2Fmetamui-research-public&ref=16ec29e7a23347126bff9f0e81c3552fd28f1477&subdir=voting%2Flean).
+
 Command, from a checkout of the tool with its command-line interface built (`npm ci && npm run build:cli`):
 
 ```bash
