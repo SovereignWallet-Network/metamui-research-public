@@ -4,7 +4,7 @@ This directory holds the inputs and receipts of the [Proof Atlas](https://github
 
 | File | Content |
 |---|---|
-| `claims.tex`, `claims.pdf` | the statements of the paper's nine results, in the order and with the numbers of the manuscript (version 2.4). The manuscript itself is unpublished and is not in this repository, so the atlas's Paper view shows these statements only. The atlas copies `claims.pdf` to `../dist/manuscript.pdf`; that file is this two-page excerpt, not the manuscript. |
+| `claims.tex`, `claims.pdf` | the statements of the paper's nine results, in the order and with the numbers of the manuscript (version 2.7). The manuscript itself is unpublished and is not in this repository, so the atlas's Paper view shows these statements only. The atlas copies `claims.pdf` to `../dist/manuscript.pdf`; that file is this two-page excerpt, not the manuscript. |
 | `reader.json` | per result: a plain-language summary and a proof sketch. These are explanations and are not machine-checked. |
 | `evidence/<result>.json` | the audit receipt for a result: the checked theorem, the statement it must match, its axioms, the hashes of the Lean sources that were checked, the example showing that the hypotheses can hold, and the uses of default-valued operations in the definitions |
 | `evidence/<result>.log` | the transcript of that audit |

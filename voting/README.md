@@ -2,7 +2,7 @@
 
 Artifacts for
 
-> S. Yun and B. Krishnamachari, *Identity-Bound Shareholder Voting with Portable Tally Certificates and a Model of Bound Execution* (manuscript, version 2.4, December 2026).
+> S. Yun and B. Krishnamachari, *Portable Tally Certificates for Identity-Bound Shareholder Voting* (manuscript, version 2.7, December 2026).
 
 The manuscript is unpublished and is not part of this repository.
 
@@ -21,6 +21,7 @@ The manuscript is unpublished and is not part of this repository.
 - Propositions 2 and 3 have no Lean counterpart. The paper presents the first as an informal argument and the second as a specification that the implementation does not produce.
 - The Lean statements are about a model of the protocol. What each statement covers of the paper's wording, and what it leaves to the paper's assumptions, is recorded per result in the atlas and in [`lean/README.md`](lean/README.md).
 - Not done: an independent clause-by-clause comparison of each Lean statement with the paper's wording, and author review. The atlas shows both as pending.
+- The directory `lean/` is kept exactly as it was audited (commit `c74b6f1`). Its README and comments name version 2.4 of the manuscript and use the theorem titles of that draft. The Lean statements are unchanged since then. The current manuscript rewords Theorems 1 and 3, Corollary 1 and Propositions 1 and 3; `atlas/claims.tex` holds the current wording, and the atlas records per result what the Lean statement covers of it.
 
 ## Reproducing the checks
 

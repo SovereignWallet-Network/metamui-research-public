@@ -1,6 +1,6 @@
 % Statements of the results of
-%   S. Yun and B. Krishnamachari, "Identity-Bound Shareholder Voting with Portable Tally
-%   Certificates and a Model of Bound Execution" (manuscript, version 2.4, December 2026).
+%   S. Yun and B. Krishnamachari, "Portable Tally Certificates for Identity-Bound
+%   Shareholder Voting" (manuscript, version 2.7, December 2026).
 % This file is an excerpt. It holds the statements only, in the order and with the numbers of
 % the manuscript; the manuscript itself is not part of this repository.
 \documentclass{article}
@@ -11,23 +11,23 @@
 \begin{document}
 
 \begin{theorem}[Eligibility and uniqueness of effective named ballots]\label{thm:eligibility}
-Under A-ledger, A-cross and A-sig, each effective ballot of a named agenda belongs to a DID in its designated record-date snapshot and was authorised under a key that the voting chain held for that DID at acceptance. The highest accepted revision determines one effective choice per DID. The sum of the three choice weights is at most the eligible total $\Omega$. This statement authenticates the key and roll used by the ledger. Identity recovery and the choice of the applicable snapshot remain trust inputs.
+Under A-ledger, A-cross and A-sig, each effective ballot of a named agenda belongs to a holder in its designated record-date snapshot and was authorised under a key that the voting chain held, at acceptance, for the DID named as that holder's controller by the member record that the ballot carried, a record no older than the limits of Section~4.1. For each pair of agenda and holder the highest accepted revision determines one effective choice. The sum of the three choice weights is at most the eligible total $\Omega$. This statement authenticates the key, the controller and the roll used by the ledger. Identity recovery, the member register and the choice of the applicable snapshot remain trust inputs.
 \end{theorem}
 
 \begin{corollary}[Keys and weight are separate]\label{cor:rebind}
-Replacing or recovering a key, or changing the signature algorithm, leaves $w(d)$ and every recorded ballot unchanged.
+Replacing or recovering the key that signs for a holder leaves $w(h)$ and every recorded ballot unchanged.
 \end{corollary}
 
 \begin{theorem}[Recomputation in named voting]\label{thm:recompute}
-In every reachable state of the named-voting model the stored tally equals the tally computed from the effective ballots. At close the ledger checks the equality again. Given the recorded ballots and snapshot, a reader can independently reproduce that tally. A holder can inspect the latest accepted revision under its DID.
+In every reachable state of the named-voting model the stored tally equals the tally computed from the effective ballots. At close the ledger checks the equality again. Given the recorded ballots and snapshot, a reader can independently reproduce that tally. A holder can inspect the latest accepted revision under its entry.
 \end{theorem}
 
 \begin{proposition}[Correction after unauthorised use of a key]\label{prop:correction}
-In a named agenda the holder can inspect the accepted choice under its DID. If it detects an unauthorised ballot, regains exclusive control of a valid key and has a higher revision accepted before the deadline, that revision determines its effective choice.\\
+In a named agenda the holder can inspect the accepted choice under its entry. If it detects an unauthorised ballot, regains exclusive control of a valid key and has a higher revision accepted before the deadline, that revision determines its effective choice.\\
 \end{proposition}
 
-\begin{theorem}[Atomic execution in the model]\label{thm:execution}
-Fix an agenda's rule $\rho$ and designated action $a$, the payment of a fixed amount. A close is valid only if the stored tally equals the recomputed one and, when $\rho$ is satisfied, the organisation's balance covers the amount. If a valid close finalises, the tally is fixed; when $\rho$ is satisfied, exactly one execution of $a$ is attributed to this agenda and the balance falls by exactly the amount. A defeated close produces no such execution and leaves the balance unchanged. A later close cannot execute the action again. When $\rho$ is satisfied and the balance is short, a deposit makes the close valid.
+\begin{theorem}[Atomic close with a fixed debit, in the model]\label{thm:execution}
+Fix an agenda's rule $\rho$ and designated action $a$, the payment of a fixed amount. A close is valid only if the stored tally equals the recomputed one and, when $\rho$ is satisfied, the organisation's balance covers the amount. If a valid close finalises, the tally is fixed; when $\rho$ is satisfied, exactly one execution of $a$ is attributed to this agenda and the balance falls by exactly the amount. A defeated close produces no such execution and leaves the balance unchanged. A later close cannot execute the action again. When $\rho$ is satisfied and the balance is short, a sufficient deposit makes the close valid.
 \end{theorem}
 
 \begin{proposition}[Residual trust for a fixed tally; informal argument]\label{prop:residual}
@@ -43,7 +43,7 @@ For the same accepted commitment and expected agenda, two accepted certificates 
 \end{corollary}
 
 \begin{proposition}[Evidence in a full certificate, model only]\label{prop:full}
-With authenticated historical key bindings and snapshot entries, a reader can verify the signatures on the ballots supplied and recompute their weighted tally. If a colluding quorum can rewrite the bindings or snapshot, these records alone cannot establish who controlled a key or held the shares in the genuine history. A holder's signed ballot supports a complaint. Establishing wrongful omission additionally requires authenticated evidence of timely acceptance and of which revision remained effective at close. A ballot signed locally could have remained unsent or been superseded. Belenios illustrates the distinction by asking voters to compare a ballot tracker with the public record of accepted ballots~[19].\\
+With authenticated historical key bindings and snapshot entries, a reader can verify the signatures on the ballots supplied and recompute their weighted tally. If a colluding quorum can rewrite the bindings or snapshot, these records alone cannot establish who controlled a key or held the shares in the genuine history. A holder's signed ballot supports a complaint. Establishing wrongful omission additionally requires authenticated evidence of timely acceptance and of which revision remained effective at close. A ballot signed locally could have remained unsent or been superseded. A full certificate would therefore need, beyond the ballots, an authenticated enumeration of the holders with an effective ballot at close, each holder's final revision, and the snapshot and key evidence that was valid when that ballot was accepted. Belenios illustrates the distinction by asking voters to compare a ballot tracker with the public record of accepted ballots~[19].\\
 \end{proposition}
 
 \end{document}

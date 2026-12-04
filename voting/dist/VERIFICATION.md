@@ -1,6 +1,6 @@
-# Formal Verification Manifest — Identity-Bound Shareholder Voting with Portable Tally Certificates and a Model of Bound Execution
+# Formal Verification Manifest — Portable Tally Certificates for Identity-Bound Shareholder Voting
 
-- **Edition:** Manuscript, version 2.4 (unpublished); statements only
+- **Edition:** Manuscript, version 2.7 (unpublished); statements only
 - **Authors:** Seokgu Yun, Bhaskar Krishnamachari
 - **Resolution profile:** `thorough`
 - **Proof Atlas URL:** Local-only (not publicly hosted)

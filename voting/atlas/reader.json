@@ -5,7 +5,7 @@
       "reference": "Theorem 1",
       "page": 1,
       "summary": "Every ballot that counts belongs to a holder on the record-date roll, and the three totals (for, against, abstaining) together never exceed the eligible weight $\\Omega$.",
-      "sketch": "The only transition that records a ballot is the cast, whose guard requires the holder to be on the roll, so roll membership is an invariant of reachable states. The ballots are a function of the DID, so a holder has one effective ballot. By Theorem 2 the stored totals equal the totals recomputed over the roll, and each holder's weight is counted under at most one choice, which bounds their sum by $\\Omega$.",
+      "sketch": "The only transition that records a ballot is the cast, whose guard requires the holder to be on the roll, so roll membership is an invariant of reachable states. The ballot map has one entry per holder, so a holder has one effective ballot. By Theorem 2 the stored totals equal the totals recomputed over the roll, and each holder's weight is counted under at most one choice, which bounds their sum by $\\Omega$.",
       "basis": "aligned"
     },
     "cor:rebind": {

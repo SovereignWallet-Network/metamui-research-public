@@ -1,22 +1,22 @@
 {
  "schema_version": 1,
- "title": "Identity-Bound Shareholder Voting with Portable Tally Certificates and a Model of Bound Execution",
+ "title": "Portable Tally Certificates for Identity-Bound Shareholder Voting",
  "authors": [
   "Seokgu Yun",
   "Bhaskar Krishnamachari"
  ],
  "citation_details": "December 2026",
- "edition": "Manuscript, version 2.4 (unpublished); statements only",
- "revision": "486ee3304a95",
+ "edition": "Manuscript, version 2.7 (unpublished); statements only",
+ "revision": "4214e41b68c2",
  "tex": [
   {
    "path": "atlas/claims.tex",
-   "sha256": "eec6bddef384e1788715236d34fb9e8fb6dfa4082090581d0ed4fdf4ced23956"
+   "sha256": "11a6e636ca903c1096101dcd9f63cb82e372eed534bdfc379d09538e6effa3d5"
   }
  ],
  "pdf": {
   "path": "atlas/claims.pdf",
-  "sha256": "486ee3304a951b34505f5fe6d7bc71434f5e47781812bec22238a60b815d2f79"
+  "sha256": "4214e41b68c2895e17a5c44c95cf1ccaefce1e05ddee92da99c2c58f4a1c56a2"
  },
  "environments": [
   "claim",
@@ -47,16 +47,16 @@
    "step": "The statement in `Statements/Claims.lean` is proved by `theorem1` and audited.",
    "next": "Independent comparison of the Lean statement with the paper's wording.",
    "status": "closed",
-   "updated": "2026-12-02T14:04:11Z",
+   "updated": "2026-12-04T14:46:50Z",
    "basis": "aligned",
-   "scope": "The Lean statement covers roll membership and the bound by Ω. That a ballot was authorised under a key held for the DID is the guard `s.key d = k` of `CastEnabled`: it holds by the definition of the transition and is not a conclusion of the Lean statement. Signature unforgeability, the proved import of the snapshot and the choice of the applicable snapshot are assumptions of the paper that the model does not contain.",
-   "sketch": "The only transition that records a ballot is the cast, whose guard requires the holder to be on the roll, so roll membership is an invariant of reachable states. The ballots are a function of the DID, so a holder has one effective ballot. By Theorem 2 the stored totals equal the totals recomputed over the roll, and each holder's weight is counted under at most one choice, which bounds their sum by $\\Omega$.",
+   "scope": "The Lean statement covers roll membership and the bound by Ω. The model indexes holders by a type named `DID` and keeps one key per holder; it has no member register, so the paper's distinction between a holder (an entry of the register) and the DID named as its controller is not represented. That a ballot was authorised under the key held for the holder is the guard `s.key d = k` of `CastEnabled`: it holds by the definition of the transition and is not a conclusion of the Lean statement. The member record that a ballot carries, with its age limit and height floor, is a check of the implementation and is not in the model. Signature unforgeability, the proved import of the snapshot and the choice of the applicable snapshot are assumptions of the paper that the model does not contain.",
+   "sketch": "The only transition that records a ballot is the cast, whose guard requires the holder to be on the roll, so roll membership is an invariant of reachable states. The ballot map has one entry per holder, so a holder has one effective ballot. By Theorem 2 the stored totals equal the totals recomputed over the roll, and each holder's weight is counted under at most one choice, which bounds their sum by $\\Omega$.",
    "closure": {
     "audit": "atlas/evidence/thm-eligibility.json",
     "package": "lean",
     "expected": "MetaMUI.Voting.Claims.Theorem1",
     "declaration": "MetaMUI.Voting.theorem1",
-    "correspondence": "The Lean statement covers roll membership and the bound by Ω. That a ballot was authorised under a key held for the DID is the guard `s.key d = k` of `CastEnabled`: it holds by the definition of the transition and is not a conclusion of the Lean statement. Signature unforgeability, the proved import of the snapshot and the choice of the applicable snapshot are assumptions of the paper that the model does not contain."
+    "correspondence": "The Lean statement covers roll membership and the bound by Ω. The model indexes holders by a type named `DID` and keeps one key per holder; it has no member register, so the paper's distinction between a holder (an entry of the register) and the DID named as its controller is not represented. That a ballot was authorised under the key held for the holder is the guard `s.key d = k` of `CastEnabled`: it holds by the definition of the transition and is not a conclusion of the Lean statement. The member record that a ballot carries, with its age limit and height floor, is a check of the implementation and is not in the model. Signature unforgeability, the proved import of the snapshot and the choice of the applicable snapshot are assumptions of the paper that the model does not contain."
    },
    "run_log": "atlas/evidence/thm-eligibility.log",
    "checked_inputs": {
@@ -79,16 +79,16 @@
    "step": "The statement in `Statements/Claims.lean` is proved by `corollary1` and audited.",
    "next": "Independent comparison of the Lean statement with the paper's wording.",
    "status": "closed",
-   "updated": "2026-12-02T14:04:11Z",
+   "updated": "2026-12-04T14:46:50Z",
    "basis": "aligned",
-   "scope": "The paper also names key recovery and a change of signature algorithm. In the model all three are the same transition, a change of the key map.",
+   "scope": "The paper names replacement and recovery of the key that signs for a holder. In the model both are the same transition, a change of the key map. The model keeps one key per holder and does not represent the controller relation of the member register.",
    "sketch": "The key replacement writes only the key map. Every other field of the state is unchanged by definition, and the weights are parameters that no transition writes.",
    "closure": {
     "audit": "atlas/evidence/cor-rebind.json",
     "package": "lean",
     "expected": "MetaMUI.Voting.Claims.Corollary1",
     "declaration": "MetaMUI.Voting.corollary1",
-    "correspondence": "The paper also names key recovery and a change of signature algorithm. In the model all three are the same transition, a change of the key map."
+    "correspondence": "The paper names replacement and recovery of the key that signs for a holder. In the model both are the same transition, a change of the key map. The model keeps one key per holder and does not represent the controller relation of the member register."
    },
    "run_log": "atlas/evidence/cor-rebind.log",
    "checked_inputs": {

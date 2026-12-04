@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these artifacts, please cite the paper they accompany."
-title: "Artifacts for: Identity-Bound Shareholder Voting with Portable Tally Certificates and a Model of Bound Execution"
+title: "Artifacts for: Portable Tally Certificates for Identity-Bound Shareholder Voting"
 type: software
 authors:
   - family-names: Yun
@@ -13,11 +13,11 @@ repository-code: "https://github.com/SovereignWallet-Network/metamui-research-pu
 license: Apache-2.0
 preferred-citation:
   type: unpublished
-  title: "Identity-Bound Shareholder Voting with Portable Tally Certificates and a Model of Bound Execution"
+  title: "Portable Tally Certificates for Identity-Bound Shareholder Voting"
   authors:
     - family-names: Yun
       given-names: Seokgu
     - family-names: Krishnamachari
       given-names: Bhaskar
   year: 2026
-  notes: "Manuscript, version 2.4, December 2026."
+  notes: "Manuscript, version 2.7, December 2026."
